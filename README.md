@@ -42,12 +42,17 @@ Versão desejada: <tag/SHA, ou "a mais recente">.
 | Bots de infraestrutura | [bots/](bots/) | Coordenador, Controle de Bots, Aprendizagem e Melhoria, Vigia do Repositório |
 | Perfis operacionais | [bots/perfis-exemplo.md](bots/perfis-exemplo.md) | Modelos reutilizáveis para personalizar na entrevista |
 | Exemplo completo | [exemplos/entrevista-completa.md](exemplos/entrevista-completa.md) | Entrevista → 5 bots → aceite (fictício) |
-| Rotinas | [rotinas/](rotinas/) | Vigia semanal (seg 09h, America/Sao_Paulo) e autoaprendizado diário (cadência acordada no onboarding) |
+| Rotinas | [rotinas/](rotinas/) | Vigia semanal (seg 09h, America/Sao_Paulo), Registro e memória e Autoaprendizado diários (cadência acordada no onboarding; o registro roda antes) |
 | Protocolos | [protocolos/](protocolos/) | Handoff assíncrono, autorização, rollback |
-| Skills | [skills/](skills/) | Onboarding, handoff, melhoria, vigilância, skills oficiais da Anthropic, Firecrawl local |
+| Skills | [skills/](skills/) | Onboarding, handoff, melhoria, registro e memória, vigilância, skills oficiais da Anthropic, Firecrawl local |
+| Registro e memória | [skills/registro-e-memoria/SKILL.md](skills/registro-e-memoria/SKILL.md) | Uma planilha por bot (Execucoes e Memorias) no Google Drive/Sheets ou OneDrive/Excel do cliente, com fila local e releitura |
 | Ferramentas | [ferramentas/](ferramentas/) | Scripts determinísticos (Bash/Python, só biblioteca padrão) |
 | Infra | [infra/firecrawl/](infra/firecrawl/README.md) | Firecrawl self-host v2.11.162 + SearXNG/Google, só em 127.0.0.1 |
 | Testes | [tests/](tests/) | `bash tests/run.sh` |
+
+Para uma conta que já tem o kit, o Grok Bot segue
+[Atualizar uma instalação existente](BOOTSTRAP.md#atualizar-uma-instalação-existente),
+sem reinstalar.
 
 ## Testes
 
@@ -107,5 +112,10 @@ ou no chat.
 - O kit não promete recursos que a sua interface não oferece. Quando o Grok Bot
   não consegue criar bots, salvar skills ou criar rotinas sozinho, ele guia você
   pela interface e registra a etapa como "assistida".
+- O registro usa os conectores que a conta do cliente tiver. No Google, as
+  células são editadas na mesma planilha pelo conector do Sheets. No OneDrive,
+  quando só houver upload (que cria cópia) ou o conector exigir administrador,
+  as linhas ficam na fila local e o modo é assistido ou bloqueado. O kit não
+  supõe edição de células do OneDrive por API.
 - Consultas de busca saem para o Google (via SearXNG) e as páginas raspadas são
   baixadas dos sites de origem. A API local só evita o Firecrawl Cloud.

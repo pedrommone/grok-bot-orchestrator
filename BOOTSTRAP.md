@@ -3,7 +3,8 @@
 Este arquivo é o prompt de entrada. Para começar, o cliente cola no Grok Bot o
 trecho da seção [Como instalar do README](README.md#como-instalar). O Grok Bot
 segue então as fases abaixo, em ordem. Também é possível colar este arquivo
-inteiro no chat.
+inteiro no chat. Para uma conta que já tem o kit, siga
+[Atualizar uma instalação existente](#atualizar-uma-instalação-existente).
 
 ---
 
@@ -35,6 +36,9 @@ e o seu computador na nuvem. Siga as regras abaixo durante todo o bootstrap.
 6. **Registre cada mudança** em `$ESTADO/alteracoes.md`
    (antes, depois, como desfazer), seguindo
    [protocolos/rollback.md](protocolos/rollback.md).
+7. **Conte pelo kit, não por número fixo.** As skills são todas as pastas de
+   `skills/` e as rotinas são todos os arquivos de `rotinas/`, conforme
+   [kit/MAPA.md](kit/MAPA.md).
 
 ### Fase 1 — Obter e verificar o kit
 
@@ -92,8 +96,8 @@ privada chamada `onboarding-cliente` o conteúdo a seguir".
   `$KIT/skills/<nome>/SKILL.md`, e esse caminho é
   guardado na memória do bot.
 
-**Evidência:** a lista das 6 skills visíveis, ou o motivo do bloqueio e o
-fallback aplicado.
+**Evidência:** a lista de todas as skills de `skills/` visíveis, ou o motivo do
+bloqueio e o fallback aplicado.
 
 ### Fase 4 — Bots de infraestrutura
 
@@ -112,6 +116,33 @@ preferir; nesse caso, ele recebe o prompt do Coordenador.
 
 **Evidência:** para cada bot, o nome na barra lateral e a resposta dele
 resumindo o próprio papel, as permissões e a quem entrega.
+
+### Fase 4b — Registro e memória (destino e planilhas)
+
+O Controle de Bots segue a skill `registro-e-memoria`:
+
+1. Descubra se Google Drive + Google Sheets ou OneDrive + Excel já estão em
+   *Connect apps*. Pergunte qual ecossistema o cliente usa, a conta e a pasta
+   privada. Se faltar conector, mostre o cartão de conexão da opção preferida.
+   Nunca peça token e nunca tente outra conta ou pasta em silêncio.
+2. Confirme com o cliente a conta exibida, a pasta e que ela é privada.
+   Registre a autorização vigente `AUT-REG` em `$ESTADO/autorizacao.json`.
+3. Provisione **exatamente uma planilha por bot** de infraestrutura, com as
+   abas `Execucoes` e `Memorias`, procurando pelo `bot_id` antes de criar.
+   Faça o teste de escrita e releitura com uma linha fictícia.
+4. Garanta que o prompt de cada bot tem o bloco "Registro e memória". Em bots
+   já existentes, envie o bloco como mensagem e peça que lembrem.
+5. Faça a **carga inicial do histórico** de cada bot (seção 6 da skill): use
+   execuções, correções, handoffs e alterações já registradas, com IDs
+   estáveis, preserve as memórias existentes e informe quais bots e períodos
+   ficaram sem histórico.
+6. Se o destino não estiver disponível (conector exige admin, só há upload
+   cego, falta permissão), os bots registram na fila local e o modo fica
+   `ASSISTIDO` ou `BLOQUEADO`, com o motivo. Não anuncie sincronização sem
+   releitura.
+
+**Evidência:** a conta e a pasta confirmadas, o link de cada planilha e a
+linha de teste relida.
 
 ### Fase 5 — Entrevista, mapa e bots operacionais
 
@@ -133,7 +164,8 @@ O Coordenador segue a skill `onboarding-cliente`:
    plano define CRIAR, REUTILIZAR ou CONFLITO_NOME para cada perfil. Em seguida,
    o Controle de Bots **cria efetivamente** os bots marcados CRIAR (pelo menos
    cinco operacionais, se as ferramentas permitirem) ou guia o cliente pela
-   interface.
+   interface. Para cada bot criado ou reaproveitado, ele provisiona a planilha
+   de registro (Fase 4b) e inclui o bloco "Registro e memória" no prompt.
 6. Roda o primeiro teste de cada bot com uma entrada segura.
 
 Veja o exemplo completo em
@@ -141,16 +173,18 @@ Veja o exemplo completo em
 fictício e não deve ser tratado como implantação real.
 
 **Evidência:** o `mapa.json` validado, o registro do aceite, o plano, a lista
-de bots criados ou reaproveitados e o resultado do primeiro teste de cada um.
+de bots criados ou reaproveitados, a planilha de registro de cada um e o
+resultado do primeiro teste de cada um.
 
-### Fase 6 — Rotinas nativas: Vigia semanal e autoaprendizado
+### Fase 6 — Rotinas nativas
 
-Ative duas rotinas. Cada uma é criada no chat do bot dono, a partir do roteiro
-copiável do arquivo indicado:
+Ative **todas** as rotinas de `rotinas/`. Cada uma é criada no chat do bot dono,
+a partir do roteiro copiável do arquivo. Na versão atual, são estas:
 
 | Rotina | Bot dono | Padrão (ajustável na entrevista) | Roteiro |
 |---|---|---|---|
 | Vigia do kit | Vigia do Repositório | segunda, 09:00, America/Sao_Paulo | [rotinas/vigia-semanal.md](rotinas/vigia-semanal.md) |
+| Registro e memória | Controle de Bots | todo dia, 17:30, no fuso do cliente (sempre antes do Autoaprendizado) | [rotinas/registro-diario.md](rotinas/registro-diario.md) |
 | Autoaprendizado | Aprendizagem e Melhoria | todo dia, 18:00, no fuso do cliente | [rotinas/autoaprendizado-diario.md](rotinas/autoaprendizado-diario.md) |
 
 Para cada rotina:
@@ -164,12 +198,14 @@ Para cada rotina:
 
 Uma rotina só conta como ativa com evidência real: o texto de *When to run*, o
 estado não pausado e a saída do teste. Para o Vigia, a saída esperada é
-`STATUS: BASELINE_REGISTRADA`. Para o autoaprendizado, é o relatório
-"Autoaprendizado — <data>", mesmo que sem mudanças. Se a interface não permitir
+`STATUS: BASELINE_REGISTRADA`. Para o registro, é o relatório "Registro —
+<data>" depois do teste seguro de duas planilhas descrito na rotina. Para o
+autoaprendizado, é o relatório "Autoaprendizado — <data>", listando todos os
+bots ativos, mesmo que sem mudanças. Se a interface não permitir
 criar a rotina, guie o cliente (no celular: perfil do bot → **Add routine**) e
 registre `ASSISTIDO`.
 
-**Evidência:** *When to run* das duas rotinas, o estado ativo de cada uma e a
+**Evidência:** *When to run* de cada rotina, o estado ativo de cada uma e a
 saída do primeiro teste de cada uma.
 
 ### Fase 7 — Firecrawl local (busca Google comprovada + scraping)
@@ -198,13 +234,49 @@ Entregue ao cliente esta tabela, preenchida com fatos:
 |---|---|---|
 | Kit verificado (origin, SHA, versão) | | |
 | Testes do kit | | |
-| 6 skills privadas | | |
+| Skills privadas (todas de `skills/`) | | |
 | 4 bots de infraestrutura | | |
 | Mapa aceito + ≥5 bots operacionais | | |
 | Primeiro teste de cada bot | | |
-| Rotina semanal do Vigia (ativa + teste) | | |
-| Rotina de autoaprendizado (ativa + teste) | | |
+| Registro: conta/pasta confirmadas + uma planilha por bot + releitura | | |
+| Rotinas de `rotinas/` (cada uma ativa + teste) | | |
 | Firecrawl local + smoke | | |
 | Registro de alterações e rollback | | |
 
 Feche indicando o que ficou pendente e quem precisa agir.
+
+---
+
+## Atualizar uma instalação existente
+
+Use este roteiro quando a conta já tem o kit (o Vigia relatou `NOVIDADES` ou o
+cliente pediu a versão nova). Nada é reinstalado do zero, e `$ESTADO` é
+preservado. As novidades do repositório são sinais: quem aprova a atualização
+é o cliente.
+
+1. **Obter a revisão aprovada:** `git -C "$KIT" fetch`, depois
+   `git -C "$KIT" checkout --detach <tag|SHA aprovado>` e
+   `verificar-origem.sh --repo "$KIT" --esperado <tag|SHA>`. Se o kit veio por
+   ZIP, valide o ZIP novo como na Fase 1 e troque a pasta. Rode
+   `bash "$KIT/tests/run.sh"`.
+2. **Ver o que mudou:** leia o `CHANGELOG.md` e rode
+   `git -C "$KIT" diff --stat <SHA anterior> HEAD`.
+3. **Skills:** salve de novo só as skills alteradas e salve as novas, com o
+   mesmo nome. Nunca crie uma segunda skill com nome diferente para a mesma
+   função.
+4. **Bots:** para bots existentes, envie como mensagem apenas os blocos de
+   prompt que mudaram, por exemplo o bloco "Registro e memória", e peça que
+   lembrem. Reaproveite pelo nome + papel e não recrie bots.
+5. **Rotinas:** crie só as rotinas novas, verificando antes se já existe uma
+   com o mesmo nome no bot dono. Para rotinas alteradas, use **Edit** com a
+   instrução nova. Confirme *When to run* e use **Test**.
+6. **Registro e memória:** se a conta ainda não tem destino, faça a Fase 4b.
+   Provisione a planilha dos bots que ainda não têm, reaproveitando pelo
+   `bot_id`, sem duplicar, e faça a carga inicial do histórico de cada bot.
+7. **Rollback:** registre cada passo em `$ESTADO/alteracoes.md`. Para voltar,
+   siga [protocolos/rollback.md](protocolos/rollback.md) (checkout do SHA
+   anterior e reimportação das skills alteradas).
+
+**Evidência:** o SHA anterior e o novo, a saída de `verificar-origem.sh` e dos
+testes, a lista do que foi reimportado, atualizado ou criado, e o teste de cada
+rotina nova ou alterada.

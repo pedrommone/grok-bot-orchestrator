@@ -2,6 +2,22 @@
 
 O Vigia do Repositório lê este arquivo e o `VERSION` para relatar novidades.
 
+## 0.2.0
+
+- Nova skill `registro-e-memoria`: uma planilha por bot (abas Execucoes e
+  Memorias) no Google Drive/Sheets ou OneDrive/Excel do cliente, com conta e
+  pasta confirmadas pelo cliente (`AUT-REG`), IDs estáveis, fila local, lock
+  por bot, texto literal e releitura antes de declarar sincronização. OneDrive
+  só com upload ou com bloqueio de admin opera em modo assistido ou bloqueado.
+- Nova rotina "Registro e memória" (Controle de Bots), sempre antes do
+  Autoaprendizado.
+- Autoaprendizado passa a revisar o trabalho de todos os bots ativos, por ID
+  não processado e sem filtro por data, com bots sem cobertura e pendência
+  durável quando a melhoria é aplicada por outro bot.
+- Prompts dos bots e o modelo de perfil incluem o bloco "Registro e memória".
+- BOOTSTRAP: Fase 4b (registro), atualização de instalação existente sem
+  reinstalar e contagem de skills e rotinas pelo kit, sem número fixo.
+
 ## 0.1.0
 
 - Primeira versão do kit PT-BR: bootstrap, mapa, prompts dos bots de

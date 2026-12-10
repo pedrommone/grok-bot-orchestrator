@@ -26,9 +26,33 @@ def rel(p):
 skills_dir = os.path.join(RAIZ, "skills")
 skills = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
 ESPERADAS = {"onboarding-cliente", "handoff-entre-bots", "melhoria-continua", "vigia-do-repositorio",
-             "skills-oficiais-anthropic", "firecrawl-local"}
-if set(skills) != ESPERADAS:
-    erros.append("skills esperadas %s, encontradas %s" % (sorted(ESPERADAS), skills))
+             "skills-oficiais-anthropic", "firecrawl-local", "registro-e-memoria"}
+if not ESPERADAS <= set(skills):
+    erros.append("skills obrigatórias ausentes: %s" % sorted(ESPERADAS - set(skills)))
+
+# ---- toda skill e toda rotina estão no mapa; bootstrap não fixa contagens ----
+mapa_txt = open(os.path.join(RAIZ, "kit", "MAPA.md"), encoding="utf-8").read()
+rotinas = sorted(f for f in os.listdir(os.path.join(RAIZ, "rotinas")) if f.endswith(".md"))
+for s in skills:
+    if "skills/%s/SKILL.md" % s not in mapa_txt:
+        erros.append("kit/MAPA.md não lista a skill %s" % s)
+for r in rotinas:
+    if "rotinas/%s" % r not in mapa_txt:
+        erros.append("kit/MAPA.md não lista a rotina %s" % r)
+    if "rotinas/%s" % r not in open(os.path.join(RAIZ, "BOOTSTRAP.md"), encoding="utf-8").read():
+        erros.append("BOOTSTRAP.md não ativa a rotina %s" % r)
+CONTAGEM_FIXA = re.compile(r"\b(\d+|duas|três|seis|sete) (skills|rotinas)\b", re.I)
+for doc in ("BOOTSTRAP.md", "README.md"):
+    m = CONTAGEM_FIXA.search(open(os.path.join(RAIZ, doc), encoding="utf-8").read())
+    if m:
+        erros.append("%s fixa a contagem '%s'; conte pelo kit" % (doc, m.group(0)))
+
+# ---- todo prompt de bot carrega o bloco de registro e memória ----------------
+for b in sorted(os.listdir(os.path.join(RAIZ, "bots"))):
+    texto = open(os.path.join(RAIZ, "bots", b), encoding="utf-8").read()
+    for bloco in re.findall(r"```text\n(.*?)```", texto, re.S):
+        if "registro-e-memoria" not in bloco or "memórias vigentes" not in bloco:
+            erros.append("bots/%s: prompt sem o bloco 'Registro e memória'" % b)
 for s in skills:
     p = os.path.join(skills_dir, s, "SKILL.md")
     if not os.path.isfile(p):

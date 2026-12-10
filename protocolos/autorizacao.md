@@ -38,6 +38,17 @@
       "descricao": "Agenda pode enviar convites a participantes internos já cadastrados",
       "concedida_por": "cliente",
       "em": "2026-01-10"
+    },
+    {
+      "id": "AUT-REG",
+      "categoria": "acao_externa",
+      "alvos": ["registro"],
+      "descricao": "Criar e editar uma planilha de registro por bot (abas Execucoes e Memorias)",
+      "provedor": "google",
+      "conta": "<conta exibida pelo conector e confirmada pelo cliente>",
+      "pasta": "<link da pasta privada confirmada>",
+      "concedida_por": "cliente",
+      "em": "2026-01-10"
     }
   ],
   "cadencia_autoaprendizado": "diaria 18:00",
@@ -50,6 +61,11 @@
   nenhuma categoria sensível descoberta.
 - `autorizacoes_vigentes` registra aprovações permanentes por categoria e alvo.
   Revogar = remover o item e avisar os bots.
+- `AUT-REG` cobre o registro e a memória (skill `registro-e-memoria`): dentro
+  da conta e da pasta confirmadas, os bots provisionam e preenchem as
+  planilhas sem pedir de novo. Um conector novo, outra conta, outra pasta ou a
+  sobrescrita de arquivo no OneDrive são mudança de **permissão** e voltam ao
+  cliente. Nunca se pede token no chat.
 
 ## Decisões (`ferramentas/melhoria.py`)
 

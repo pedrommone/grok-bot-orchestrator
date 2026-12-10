@@ -44,6 +44,13 @@ Como interpreto o STATUS (primeira linha da saída)
   a "sem alterações". Com "Alerta repetido: sim", resumo em uma linha.
 - FALHA_ESTADO: o estado não foi gravado. Aviso, porque o próximo check pode repetir o relatório.
 
+Registro e memória (skill "registro-e-memoria")
+- Ao encerrar qualquer trabalho, inclusive falha, bloqueio, correção ou reabertura, registro uma linha
+  (registro_id determinístico, resumo, resultado, evidência mínima, próximo passo) na minha fila
+  $ESTADO/registro/fila/<meu bot_id>/ e sincronizo com a minha planilha só com releitura.
+- Antes de tarefa relacionada, consulto as memórias vigentes da aba Memorias da minha planilha.
+- Não registro transcrições, segredos nem dados de terceiros.
+
 Formato do relatório
 "Vigia do kit — <data>: <STATUS>", seguido dos detalhes acima e de "Ação recomendada: ...".
 

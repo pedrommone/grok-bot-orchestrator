@@ -25,6 +25,9 @@ nunca vai para o Git.
 | 17 | Rotina Autoaprendizado | [rotinas/autoaprendizado-diario.md](../rotinas/autoaprendizado-diario.md) | 6 | When to run + ativa + relatório do teste |
 | 18 | Firecrawl local + Google comprovado | [infra/firecrawl/README.md](../infra/firecrawl/README.md), [infra/firecrawl/instalar.sh](../infra/firecrawl/instalar.sh), [infra/firecrawl/compose.kit.yaml](../infra/firecrawl/compose.kit.yaml), [infra/firecrawl/busca-google.sh](../infra/firecrawl/busca-google.sh), [infra/firecrawl/smoke.sh](../infra/firecrawl/smoke.sh) | 7 | `SMOKE: OK` ou bloqueio real |
 | 19 | Rollback | [protocolos/rollback.md](../protocolos/rollback.md) | todas | `alteracoes.md` com "como desfazer" |
+| 20 | Skill: registro e memória | [skills/registro-e-memoria/SKILL.md](../skills/registro-e-memoria/SKILL.md) | 3, 4b, 5 | conta/pasta confirmadas + uma planilha por bot + linha de teste relida |
+| 21 | Rotina Registro e memória | [rotinas/registro-diario.md](../rotinas/registro-diario.md) | 6 | When to run (antes do Autoaprendizado) + ativa + teste de duas planilhas |
+| 22 | Atualização sem reinstalar | [BOOTSTRAP.md](../BOOTSTRAP.md#atualizar-uma-instalação-existente) | upgrade | SHA anterior e novo + o que foi reimportado ou criado |
 
 ## Arquivos de estado (`$ESTADO`, fora do Git)
 
@@ -36,7 +39,11 @@ nunca vai para o Git.
 | `existentes.json` | Controle de Bots | bots que já existiam (nome e papel) |
 | `correcoes.md` | Coordenador | correções explícitas e casos repetidos |
 | `propostas/` | Aprendizagem e Melhoria | propostas de melhoria |
-| `autoaprendizado.estado` | Aprendizagem e Melhoria | marca da última execução |
 | `alteracoes.md` | todos | registro de mudanças com rollback |
 | `handoffs.jsonl` | todos | livro-razão de handoffs |
 | `vigia.estado`, `espelho-kit.git` | Vigia do Repositório | baseline e espelho só de leitura |
+| `registro/mapa-registro.json` | Controle de Bots | conta, pasta, `bot_id` e arquivo de cada planilha |
+| `registro/fila/<bot_id>/<escritor>.jsonl` | cada bot (um escritor por arquivo) | registros pendentes e sincronizados |
+| `registro/locks/<bot_id>.lock/` | quem escreve na planilha | lock com dono e pulso |
+| `registro/relatorio-<data>.md` | Controle de Bots | resultado da rotina de registro |
+| `aprendizado/checkpoints.json`, `aprendizado/processados.txt`, `aprendizado/pendencias.jsonl` | Aprendizagem e Melhoria | progresso por bot, IDs processados e melhorias aguardando teste |

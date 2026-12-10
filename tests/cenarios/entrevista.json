@@ -1,25 +1,207 @@
 {
   "topicos_obrigatorios": {
-    "skills/onboarding-cliente/SKILL.md": ["Quem é você", "O que você faz", "Objetivos", "Tarefas recorrentes", "Ferramentas e contas", "Prioridades", "Fronteiras", "Fuso horário", "Autoaprendizado", "aceite explícito", "pelo menos 5 perfis operacionais", "REUTILIZAR", "CONFLITO_NOME", "primeiro teste"],
-    "exemplos/entrevista-completa.md": ["Exemplo fictício", "quem é você", "objetivos", "tarefas se repetem", "ferramentas e contas", "prioridade", "fronteiras", "fuso", "Aceito", "Primeiro teste"],
-    "BOOTSTRAP.md": ["pelo menos cinco perfis operacionais personalizados", "aceite explícito", "cria efetivamente", "ASSISTIDO", "When to run", "Test", "autoaprendizado", "Vigia"]
+    "skills/onboarding-cliente/SKILL.md": [
+      "Quem é você",
+      "O que você faz",
+      "Objetivos",
+      "Tarefas recorrentes",
+      "Ferramentas e contas",
+      "Prioridades",
+      "Fronteiras",
+      "Fuso horário",
+      "Autoaprendizado",
+      "aceite explícito",
+      "pelo menos 5 perfis operacionais",
+      "REUTILIZAR",
+      "CONFLITO_NOME",
+      "primeiro teste",
+      "Registro e memória"
+    ],
+    "exemplos/entrevista-completa.md": [
+      "Exemplo fictício",
+      "quem é você",
+      "objetivos",
+      "tarefas se repetem",
+      "ferramentas e contas",
+      "prioridade",
+      "fronteiras",
+      "fuso",
+      "Aceito",
+      "Primeiro teste"
+    ],
+    "BOOTSTRAP.md": [
+      "pelo menos cinco perfis operacionais personalizados",
+      "aceite explícito",
+      "cria efetivamente",
+      "ASSISTIDO",
+      "When to run",
+      "Test",
+      "autoaprendizado",
+      "Vigia",
+      "Fase 4b",
+      "exatamente uma planilha por bot",
+      "Atualizar uma instalação existente",
+      "carga inicial do histórico",
+      "Nunca peça token"
+    ],
+    "skills/registro-e-memoria/SKILL.md": [
+      "Execucoes",
+      "Memorias",
+      "bot_id",
+      "renomear o bot",
+      "Nunca peça token",
+      "Só o cliente autoriza",
+      "Não tente outra conta ou outra pasta em silêncio",
+      "teste de escrita e releitura",
+      "fila local",
+      "um único escritor",
+      "pulso",
+      "confirmado",
+      "texto literal",
+      "<execucao_id>#<n>",
+      "mesmo `n`",
+      "Upload no Drive cria um arquivo novo",
+      "interface do Sheets",
+      "Excel na Web",
+      "modo assistido",
+      "Não existe edição de células do OneDrive",
+      "Nunca anuncie sincronização sem a releitura",
+      "cópias em loop",
+      "substituida",
+      "transcrições",
+      "Carga inicial do histórico",
+      "memoria_existente",
+      "não têm histórico"
+    ],
+    "rotinas/registro-diario.md": [
+      "Controle de Bots",
+      "antes",
+      "When to run",
+      "Test",
+      "duas planilhas",
+      "Nova tentativa sem duplicata",
+      "Correção reutilizada",
+      "Partes inacessíveis",
+      "ASSISTIDO",
+      "BLOQUEADO",
+      "releitura"
+    ],
+    "rotinas/autoaprendizado-diario.md": [
+      "todos os bots ativos",
+      "sem filtro por data",
+      "sem cobertura",
+      "pendencias.jsonl",
+      "Só com essa resposta a memória vira vigente",
+      "SÓ depois de processar",
+      "Novidades do kit são",
+      "Não peça de novo"
+    ],
+    "bots/aprendizagem-e-melhoria.md": [
+      "TODOS os bots ativos",
+      "sem filtro por data",
+      "pendencias.jsonl"
+    ],
+    "bots/controle-de-bots.md": [
+      "bot_id estável",
+      "exatamente uma por bot",
+      "Registro e memória",
+      "Nunca digo \"sincronizado\" sem releitura"
+    ]
   },
   "mapa_exemplo": "exemplos/mapa-exemplo.json",
   "casos_mapa": [
-    {"nome": "exemplo completo é válido", "patch": {}, "valido": true},
-    {"nome": "só 4 operacionais é inválido", "patch": {"remover_operacionais": 1}, "valido": false, "erro_contem": "mínimo de 5"},
-    {"nome": "perfil sem primeiro teste é inválido", "patch": {"limpar_campo": ["operacionais", 0, "primeiro_teste"]}, "valido": false, "erro_contem": "primeiro_teste"},
-    {"nome": "perfil sem permissão é inválido", "patch": {"limpar_campo": ["operacionais", 2, "permissao"]}, "valido": false, "erro_contem": "permissao"},
-    {"nome": "sem aceite é inválido", "patch": {"aceite": {"aceito": false}}, "valido": false, "erro_contem": "aceite"},
-    {"nome": "sem fuso é inválido", "patch": {"cliente": {"nome": "x"}}, "valido": false, "erro_contem": "fuso"},
-    {"nome": "sem bot vigia é inválido", "patch": {"remover_infra": "vigia do repositório"}, "valido": false, "erro_contem": "vigia_do_repositorio"},
-    {"nome": "nome duplicado é inválido", "patch": {"duplicar_nome": ["operacionais", 1, "Orçamentos"]}, "valido": false, "erro_contem": "duplicado"}
+    {
+      "nome": "exemplo completo é válido",
+      "patch": {},
+      "valido": true
+    },
+    {
+      "nome": "só 4 operacionais é inválido",
+      "patch": {
+        "remover_operacionais": 1
+      },
+      "valido": false,
+      "erro_contem": "mínimo de 5"
+    },
+    {
+      "nome": "perfil sem primeiro teste é inválido",
+      "patch": {
+        "limpar_campo": [
+          "operacionais",
+          0,
+          "primeiro_teste"
+        ]
+      },
+      "valido": false,
+      "erro_contem": "primeiro_teste"
+    },
+    {
+      "nome": "perfil sem permissão é inválido",
+      "patch": {
+        "limpar_campo": [
+          "operacionais",
+          2,
+          "permissao"
+        ]
+      },
+      "valido": false,
+      "erro_contem": "permissao"
+    },
+    {
+      "nome": "sem aceite é inválido",
+      "patch": {
+        "aceite": {
+          "aceito": false
+        }
+      },
+      "valido": false,
+      "erro_contem": "aceite"
+    },
+    {
+      "nome": "sem fuso é inválido",
+      "patch": {
+        "cliente": {
+          "nome": "x"
+        }
+      },
+      "valido": false,
+      "erro_contem": "fuso"
+    },
+    {
+      "nome": "sem bot vigia é inválido",
+      "patch": {
+        "remover_infra": "vigia do repositório"
+      },
+      "valido": false,
+      "erro_contem": "vigia_do_repositorio"
+    },
+    {
+      "nome": "nome duplicado é inválido",
+      "patch": {
+        "duplicar_nome": [
+          "operacionais",
+          1,
+          "Orçamentos"
+        ]
+      },
+      "valido": false,
+      "erro_contem": "duplicado"
+    }
   ],
   "plano": {
     "existentes": [
-      {"nome": "Coordenador", "papel": "coordenador"},
-      {"nome": "orcamentos", "papel": "Triagem de pedidos de orçamento"},
-      {"nome": "Propostas", "papel": "jurídico"}
+      {
+        "nome": "Coordenador",
+        "papel": "coordenador"
+      },
+      {
+        "nome": "orcamentos",
+        "papel": "Triagem de pedidos de orçamento"
+      },
+      {
+        "nome": "Propostas",
+        "papel": "jurídico"
+      }
     ],
     "esperado": {
       "Coordenador": "REUTILIZAR",

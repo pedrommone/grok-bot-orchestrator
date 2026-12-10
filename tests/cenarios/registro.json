@@ -1,0 +1,30 @@
+{
+  "_aviso": "Cenário fictício e seguro. Modela as regras da skill registro-e-memoria e da rotina de Autoaprendizado, sem rede nem conta real.",
+  "bots_ativos": ["bot-a", "bot-b", "bot-c", "bot-d", "bot-e"],
+  "destinos": {"bot-a": "direto", "bot-b": "direto", "bot-c": "ausente", "bot-d": "upload_apenas", "bot-e": "bloqueado"},
+  "passos": [
+    {"acao": "carga_inicial", "bot": "bot-a", "fontes": ["ALT-20260105-1", "HO-20260106-aa11"], "memorias_existentes": ["Respostas em português"], "esperado": {"linhas": 2, "memorias_vigentes": 1}},
+    {"acao": "carga_inicial", "bot": "bot-a", "fontes": ["ALT-20260105-1", "HO-20260106-aa11"], "memorias_existentes": ["Respostas em português"], "esperado": {"linhas": 2, "memorias_vigentes": 1}},
+    {"acao": "registrar", "bot": "bot-a", "execucao": "T1", "resultado": "concluido", "resumo": "=SOMA(A1:A3) proposta enviada para revisão", "esperado": {"registro_id": "bot-a:T1#1"}},
+    {"acao": "registrar", "bot": "bot-b", "execucao": "T2", "resultado": "falhou", "resumo": "planilha de obras indisponível", "esperado": {"registro_id": "bot-b:T2#1"}},
+    {"acao": "sincronizar", "bot": "bot-b", "perder_confirmacao": true, "esperado": {"modo": "DIRETO", "sincronizados": 0, "linhas": 1}},
+    {"acao": "sincronizar", "bot": "bot-b", "esperado": {"modo": "DIRETO", "sincronizados": 1, "linhas": 1}},
+    {"acao": "sincronizar", "bot": "bot-a", "esperado": {"modo": "DIRETO", "sincronizados": 1, "linhas": 3}},
+    {"acao": "conferir_literal", "bot": "bot-a", "registro_id": "bot-a:T1#1", "esperado": {"resumo": "'=SOMA(A1:A3) proposta enviada para revisão"}},
+    {"acao": "registrar", "bot": "bot-b", "execucao": "T2", "resultado": "reabertura", "resumo": "planilha voltou; nova tentativa", "esperado": {"registro_id": "bot-b:T2#2"}},
+    {"acao": "registrar", "bot": "bot-a", "execucao": "T3", "resultado": "correcao", "resumo": "cliente corrigiu: datas em DD/MM", "esperado": {"registro_id": "bot-a:T3#1"}},
+    {"acao": "lock_ocupado", "bot": "bot-a", "escritor": "bot-a", "pulso_min": 45, "escritor_ativo": true, "esperado": {"modo": "LOCK_OCUPADO", "sincronizados": 0}},
+    {"acao": "lock_ocupado", "bot": "bot-a", "escritor": "bot-a", "pulso_min": 45, "escritor_ativo": false, "esperado": {"modo": "DIRETO", "sincronizados": 1, "linhas": 4}},
+    {"acao": "sincronizar", "bot": "bot-d", "repetir": 3, "registrar_antes": true, "esperado": {"modo": "ASSISTIDO", "sincronizados": 0, "arquivos": 1, "pendentes": 1}},
+    {"acao": "sincronizar", "bot": "bot-e", "registrar_antes": true, "esperado": {"modo": "BLOQUEADO", "sincronizados": 0, "arquivos": 0, "pendentes": 1}},
+    {"acao": "inacessivel", "bot": "bot-b", "valor": true},
+    {"acao": "linha_tardia", "bot": "bot-b", "registro_id": "bot-b:T0#1", "resultado": "concluido", "dias_atras": 12},
+    {"acao": "aprender", "atividade_sem_registro": ["bot-c"], "esperado": {"sem_cobertura": ["bot-c"], "parcial": ["bot-b"], "checkpoint_avancou": ["bot-a", "bot-d", "bot-e"], "propostas": {"bot-a:T3#1": "AUTO_APLICAR"}, "pendencias": 1, "memoria_vigente": false}},
+    {"acao": "inacessivel", "bot": "bot-b", "valor": false},
+    {"acao": "aprender", "esperado": {"novos_processados": ["bot-b:T0#1"], "pendencias": 1, "memoria_vigente": false}},
+    {"acao": "retorno_teste", "bot": "bot-a", "proposta": "bot-a:T3#1", "esperado": {"pendencias": 0, "memoria_vigente": true}},
+    {"acao": "aprender", "esperado": {"novos_processados": [], "pendencias": 0}},
+    {"acao": "consultar", "bot": "bot-a", "esperado": {"contem": "datas em DD/MM"}}
+  ],
+  "final": {"sem_duplicatas": true, "uma_planilha_por_bot": true}
+}

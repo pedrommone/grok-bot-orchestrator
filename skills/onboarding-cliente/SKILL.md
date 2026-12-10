@@ -38,7 +38,12 @@ Faça uma pergunta por vez, em linguagem simples, e registre as respostas em
 9. **Autoaprendizado:** o que o bot de Aprendizagem pode aplicar sozinho
    (padrão: mudanças reversíveis de baixo impacto em skills e prompts) e com
    que cadência (padrão: diária às 18:00).
-10. **Autorizações vigentes:** existe alguma ação sensível que o cliente já
+10. **Registro e memória:** usa Google (Drive + Sheets) ou Microsoft
+    (OneDrive + Excel)? Em qual conta e em qual pasta privada ficam as
+    planilhas de registro dos bots? Siga a skill `registro-e-memoria`: cartão
+    de conexão, confirmação da conta e da pasta e teste de escrita e
+    releitura. Nunca peça token.
+11. **Autorizações vigentes:** existe alguma ação sensível que o cliente já
     quer deixar autorizada de forma permanente? Registre a categoria, os alvos
     e a descrição.
 
@@ -58,10 +63,13 @@ Faça uma pergunta por vez, em linguagem simples, e registre as respostas em
 7. Envie handoff ao Controle de Bots com o plano. Ele **cria efetivamente** os
    bots marcados CRIAR, se as ferramentas permitirem. Caso contrário, conduz o
    cliente pela interface (**New Bot** → nome → **Create** → colar o prompt).
-   REUTILIZAR mantém o bot. CONFLITO_NOME volta ao cliente.
+   REUTILIZAR mantém o bot. CONFLITO_NOME volta ao cliente. Para cada bot
+   criado ou reaproveitado, o Controle de Bots provisiona exatamente uma
+   planilha de registro (skill `registro-e-memoria`) e confirma que o prompt
+   tem o bloco "Registro e memória".
 8. Rode o primeiro teste de cada bot com dados seguros.
-9. Atualize as rotinas com a cadência e o fuso acordados
-   (`$KIT/rotinas/*.md`).
+9. Atualize todas as rotinas de `$KIT/rotinas/` com a cadência e o fuso
+   acordados. "Registro e memória" sempre roda antes de "Autoaprendizado".
 
 ## Validação
 
@@ -71,7 +79,7 @@ Faça uma pergunta por vez, em linguagem simples, e registre as respostas em
 
 ## O que retornar
 
-A tabela "Bot | Na barra lateral | Confirmou o papel | Primeiro teste", com
+A tabela "Bot | Na barra lateral | Confirmou o papel | Planilha de registro | Primeiro teste", com
 status FEITO, ASSISTIDO ou BLOQUEADO e a evidência de cada linha.
 
 ## O que exige aprovação
