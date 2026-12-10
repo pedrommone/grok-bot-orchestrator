@@ -39,6 +39,12 @@ e o seu computador na nuvem. Siga as regras abaixo durante todo o bootstrap.
 7. **Conte pelo kit, não por número fixo.** As skills são todas as pastas de
    `skills/` e as rotinas são todos os arquivos de `rotinas/`, conforme
    [kit/MAPA.md](kit/MAPA.md).
+8. **Idioma.** Esta é a versão em português do Brasil: os documentos ficam em
+   `$KIT/`. A versão em inglês fica em `$KIT/en/`. Use uma só versão por
+   instalação. As ferramentas (`$KIT/ferramentas/`), a infraestrutura e os
+   testes são compartilhados. Nomes de arquivos, skills, estados, códigos e
+   abas ou colunas das planilhas são identificadores e não se traduzem. Os
+   bots falam com o cliente no idioma combinado na entrevista.
 
 ### Fase 1 — Obter e verificar o kit
 

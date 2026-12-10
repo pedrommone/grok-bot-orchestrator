@@ -22,70 +22,133 @@ def rel(p):
     return os.path.relpath(p, RAIZ)
 
 
-# ---- frontmatter das skills ------------------------------------------------
-skills_dir = os.path.join(RAIZ, "skills")
-skills = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
+# ---- skills, mapa, rotinas e prompts, em cada idioma ------------------------
+# PT-BR na raiz; inglês em en/, com os mesmos caminhos relativos.
+IDIOMAS = {
+    "pt": {"raiz": RAIZ, "use": "Use quando", "nao": "Não use",
+           "secoes": ("## Quando usar", "## O que retornar", "## O que exige aprovação"),
+           "contagem": r"\b(\d+|duas|três|seis|sete) (skills|rotinas)\b", "memorias": "memórias vigentes"},
+    "en": {"raiz": os.path.join(RAIZ, "en"), "use": "Use when", "nao": "Do not use",
+           "secoes": ("## When to use", "## What to return", "## What requires approval"),
+           "contagem": r"\b(\d+|two|three|six|seven) (skills|routines)\b", "memorias": "current memories"},
+}
 ESPERADAS = {"onboarding-cliente", "handoff-entre-bots", "melhoria-continua", "vigia-do-repositorio",
              "skills-oficiais-anthropic", "firecrawl-local", "registro-e-memoria"}
-if not ESPERADAS <= set(skills):
-    erros.append("skills obrigatórias ausentes: %s" % sorted(ESPERADAS - set(skills)))
-
-# ---- toda skill e toda rotina estão no mapa; bootstrap não fixa contagens ----
-mapa_txt = open(os.path.join(RAIZ, "kit", "MAPA.md"), encoding="utf-8").read()
-rotinas = sorted(f for f in os.listdir(os.path.join(RAIZ, "rotinas")) if f.endswith(".md"))
-for s in skills:
-    if "skills/%s/SKILL.md" % s not in mapa_txt:
-        erros.append("kit/MAPA.md não lista a skill %s" % s)
-for r in rotinas:
-    if "rotinas/%s" % r not in mapa_txt:
-        erros.append("kit/MAPA.md não lista a rotina %s" % r)
-    if "rotinas/%s" % r not in open(os.path.join(RAIZ, "BOOTSTRAP.md"), encoding="utf-8").read():
-        erros.append("BOOTSTRAP.md não ativa a rotina %s" % r)
-CONTAGEM_FIXA = re.compile(r"\b(\d+|duas|três|seis|sete) (skills|rotinas)\b", re.I)
-for doc in ("BOOTSTRAP.md", "README.md"):
-    m = CONTAGEM_FIXA.search(open(os.path.join(RAIZ, doc), encoding="utf-8").read())
-    if m:
-        erros.append("%s fixa a contagem '%s'; conte pelo kit" % (doc, m.group(0)))
-
-# ---- todo prompt de bot carrega o bloco de registro e memória ----------------
-for b in sorted(os.listdir(os.path.join(RAIZ, "bots"))):
-    texto = open(os.path.join(RAIZ, "bots", b), encoding="utf-8").read()
-    for bloco in re.findall(r"```text\n(.*?)```", texto, re.S):
-        if "registro-e-memoria" not in bloco or "memórias vigentes" not in bloco:
-            erros.append("bots/%s: prompt sem o bloco 'Registro e memória'" % b)
-for s in skills:
-    p = os.path.join(skills_dir, s, "SKILL.md")
-    if not os.path.isfile(p):
-        erros.append("%s: SKILL.md ausente" % s)
+skills = []
+for idioma, cfg in IDIOMAS.items():
+    raiz = cfg["raiz"]
+    skills_dir = os.path.join(raiz, "skills")
+    if not os.path.isdir(skills_dir):
+        erros.append("%s: pasta skills/ ausente" % idioma)
         continue
-    texto = open(p, encoding="utf-8").read()
-    m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
-    if not m:
-        erros.append("%s: frontmatter YAML ausente" % rel(p))
-        continue
-    campos = {}
-    for linha in m.group(1).splitlines():
-        if not linha.strip():
+    nomes = sorted(d for d in os.listdir(skills_dir) if os.path.isdir(os.path.join(skills_dir, d)))
+    if idioma == "pt":
+        skills = nomes
+    if not ESPERADAS <= set(nomes):
+        erros.append("%s: skills obrigatórias ausentes: %s" % (idioma, sorted(ESPERADAS - set(nomes))))
+
+    # toda skill e toda rotina estão no mapa; bootstrap ativa todas; sem contagem fixa
+    mapa_txt = open(os.path.join(raiz, "kit", "MAPA.md"), encoding="utf-8").read()
+    boot_txt = open(os.path.join(raiz, "BOOTSTRAP.md"), encoding="utf-8").read()
+    for n in nomes:
+        if "skills/%s/SKILL.md" % n not in mapa_txt:
+            erros.append("%s/kit/MAPA.md não lista a skill %s" % (idioma, n))
+    for r in sorted(f for f in os.listdir(os.path.join(raiz, "rotinas")) if f.endswith(".md")):
+        if "rotinas/%s" % r not in mapa_txt:
+            erros.append("%s/kit/MAPA.md não lista a rotina %s" % (idioma, r))
+        if "rotinas/%s" % r not in boot_txt:
+            erros.append("%s/BOOTSTRAP.md não ativa a rotina %s" % (idioma, r))
+    for doc in ("BOOTSTRAP.md", "README.md"):
+        m = re.search(cfg["contagem"], open(os.path.join(raiz, doc), encoding="utf-8").read(), re.I)
+        if m:
+            erros.append("%s: %s fixa a contagem '%s'; conte pelo kit" % (idioma, doc, m.group(0)))
+
+    # todo prompt de bot carrega o bloco de registro e memória
+    for b in sorted(os.listdir(os.path.join(raiz, "bots"))):
+        texto = open(os.path.join(raiz, "bots", b), encoding="utf-8").read()
+        for bloco in re.findall(r"```text\n(.*?)```", texto, re.S):
+            if "registro-e-memoria" not in bloco or cfg["memorias"] not in bloco:
+                erros.append("%s/bots/%s: prompt sem o bloco de registro e memória" % (idioma, b))
+
+    # frontmatter das skills
+    for s in nomes:
+        p = os.path.join(skills_dir, s, "SKILL.md")
+        if not os.path.isfile(p):
+            erros.append("%s: SKILL.md ausente" % rel(os.path.join(skills_dir, s)))
             continue
-        if ":" not in linha or linha.startswith(" "):
-            erros.append("%s: linha de frontmatter inválida: %r" % (rel(p), linha))
+        texto = open(p, encoding="utf-8").read()
+        m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
+        if not m:
+            erros.append("%s: frontmatter YAML ausente" % rel(p))
             continue
-        k, v = linha.split(":", 1)
-        campos[k.strip()] = v.strip()
-    if set(campos) != {"name", "description"}:
-        erros.append("%s: frontmatter deve ter só name e description (tem %s)" % (rel(p), sorted(campos)))
-    nome, desc = campos.get("name", ""), campos.get("description", "")
-    if nome != s or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nome) or len(nome) > 64:
-        erros.append("%s: name '%s' deve ser kebab-case e igual à pasta" % (rel(p), nome))
-    if not (80 <= len(desc) <= 1024):
-        erros.append("%s: description com %d caracteres (80..1024)" % (rel(p), len(desc)))
-    if "Use quando" not in desc or "Não use" not in desc:
-        erros.append("%s: description precisa de gatilhos 'Use quando' e 'Não use'" % rel(p))
-    if desc[:1] in "\"'[{>|":
-        erros.append("%s: description não deve começar com caractere especial de YAML" % rel(p))
-    for secao in ("## Quando usar", "## O que retornar", "## O que exige aprovação"):
-        if secao not in texto:
-            erros.append("%s: seção '%s' ausente" % (rel(p), secao))
+        campos = {}
+        for linha in m.group(1).splitlines():
+            if not linha.strip():
+                continue
+            if ":" not in linha or linha.startswith(" "):
+                erros.append("%s: linha de frontmatter inválida: %r" % (rel(p), linha))
+                continue
+            k, v = linha.split(":", 1)
+            campos[k.strip()] = v.strip()
+        if set(campos) != {"name", "description"}:
+            erros.append("%s: frontmatter deve ter só name e description (tem %s)" % (rel(p), sorted(campos)))
+        nome, desc = campos.get("name", ""), campos.get("description", "")
+        if nome != s or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nome) or len(nome) > 64:
+            erros.append("%s: name '%s' deve ser kebab-case e igual à pasta" % (rel(p), nome))
+        if not (80 <= len(desc) <= 1024):
+            erros.append("%s: description com %d caracteres (80..1024)" % (rel(p), len(desc)))
+        if cfg["use"] not in desc or cfg["nao"] not in desc:
+            erros.append("%s: description precisa de gatilhos '%s' e '%s'" % (rel(p), cfg["use"], cfg["nao"]))
+        if desc[:1] in "\"'[{>|":
+            erros.append("%s: description não deve começar com caractere especial de YAML" % rel(p))
+        for secao in cfg["secoes"]:
+            if secao not in texto:
+                erros.append("%s: seção '%s' ausente" % (rel(p), secao))
+
+# ---- paridade PT-BR x inglês ---------------------------------------------------
+EN = os.path.join(RAIZ, "en")
+docs_pt = sorted(rel(p) for p in arquivos(".md") if not rel(p).startswith(("en" + os.sep, "tests" + os.sep)))
+docs_en = sorted(os.path.relpath(p, EN) for p in arquivos(".md") if rel(p).startswith("en" + os.sep))
+for d in sorted(set(docs_pt) ^ set(docs_en)):
+    erros.append("paridade: %s existe só em %s" % (d, "PT-BR" if d in docs_pt else "en/"))
+CODIGO = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b|`([A-Z][A-Z0-9-]{2,})`|\$ESTADO/[A-Za-z0-9_./-]+")
+
+
+def perfil(caminho, raiz_idioma):
+    t = open(caminho, encoding="utf-8").read()
+    sem_codigo = re.sub(r"```.*?```", "", t, flags=re.S)
+    alvos = set()
+    for a in LINK_ALVO.findall(sem_codigo):
+        if re.match(r"^[a-z]+://", a):
+            continue
+        c = a.partition("#")[0]
+        destino = os.path.normpath(os.path.join(os.path.dirname(caminho), c)) if c else caminho
+        dentro_en = os.path.relpath(destino, EN).split(os.sep)[0] != ".."
+        if destino.endswith(".md") and dentro_en != (raiz_idioma == EN):
+            continue  # link de troca de idioma
+        r = os.path.relpath(destino, raiz_idioma)
+        alvos.add(r if not r.startswith("..") else os.path.relpath(destino, RAIZ))
+    codigos = {m.group(0).strip("`") for m in CODIGO.finditer(re.sub(r"<[^>]*>", "", t))}
+    return {"títulos": len(re.findall(r"(?m)^#{1,6} ", sem_codigo)),
+            "blocos de código": t.count("```"),
+            "linhas de tabela": len(re.findall(r"(?m)^\|", t)),
+            "links": alvos, "códigos": codigos}
+
+
+LINK_ALVO = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+for d in sorted(set(docs_pt) & set(docs_en)):
+    a, b = perfil(os.path.join(RAIZ, d), RAIZ), perfil(os.path.join(EN, d), EN)
+    for k in a:
+        if a[k] != b[k]:
+            dif = (sorted(a[k] ^ b[k]) if isinstance(a[k], set) else "%s x %s" % (a[k], b[k]))
+            erros.append("paridade %s: %s diferem (PT x EN): %s" % (d, k, dif))
+for p in arquivos(".md"):
+    if rel(p).startswith("en" + os.sep):
+        t = open(p, encoding="utf-8").read()
+        for m in re.finditer(r"\$KIT/(skills|rotinas|bots|protocolos|exemplos|kit|BOOTSTRAP\.md|README\.md|CHANGELOG\.md|infra/firecrawl/README\.md)", t):
+            erros.append("%s: documento citado fora de en/ -> %s" % (rel(p), m.group(0)))
+        for m in re.finditer(r"\$KIT/en/(ferramentas|tests|infra/firecrawl/[a-z.-]+\.(?:sh|yaml))", t):
+            erros.append("%s: ferramenta não fica em en/ -> %s" % (rel(p), m.group(0)))
 
 # ---- links locais e âncoras --------------------------------------------------
 def ancora(titulo):
@@ -162,6 +225,8 @@ for f in arquivos():
 
 # ---- PT-BR: nenhum documento sem acentuação (sinal de texto em inglês) ------
 for md in arquivos(".md"):
+    if rel(md).startswith("en" + os.sep):
+        continue
     t = open(md, encoding="utf-8").read()
     if not any(unicodedata.category(c) == "Mn" or c in "ãõçéêáíóúâô" for c in unicodedata.normalize("NFC", t)):
         erros.append("%s: documento sem caracteres do português" % rel(md))
@@ -171,4 +236,4 @@ if erros:
     for e in erros:
         print(" -", e)
     sys.exit(1)
-print("check_repo: OK (%d skills, links, artefatos, permissões, dados sensíveis)" % len(skills))
+print("check_repo: OK (%d skills em PT-BR e en, paridade, links, artefatos, permissões, dados sensíveis)" % len(skills))

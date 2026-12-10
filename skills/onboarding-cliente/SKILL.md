@@ -34,7 +34,8 @@ Faça uma pergunta por vez, em linguagem simples, e registre as respostas em
 6. **Prioridades:** o que vem primeiro quando tudo aperta.
 7. **Fronteiras:** o que nunca acontece sem o cliente (envio, publicação,
    dinheiro, dados de terceiros, alteração de permissões).
-8. **Fuso horário.**
+8. **Fuso horário e idioma** em que os bots falam com o cliente e escrevem
+   relatórios e planilhas.
 9. **Autoaprendizado:** o que o bot de Aprendizagem pode aplicar sozinho
    (padrão: mudanças reversíveis de baixo impacto em skills e prompts) e com
    que cadência (padrão: diária às 18:00).

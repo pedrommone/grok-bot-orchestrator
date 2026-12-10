@@ -18,6 +18,10 @@ import sys
 import unicodedata
 
 INFRA = ["coordenador", "controle_de_bots", "aprendizagem_e_melhoria", "vigia_do_repositorio"]
+# Papéis equivalentes da versão em inglês do kit (en/).
+ALIAS_INFRA = {"coordinator": "coordenador", "bot control": "controle de bots",
+               "learning and improvement": "aprendizagem e melhoria",
+               "repository watcher": "vigia do repositorio"}
 CAMPOS = ["nome", "papel", "entrada", "saida", "dono", "permissao", "primeiro_teste"]
 MIN_OPERACIONAIS = 5
 
@@ -29,7 +33,8 @@ def norm(t):
 
 def validar(mapa):
     erros = []
-    infra = {norm(b.get("papel")) for b in mapa.get("infraestrutura", [])}
+    infra = {norm(b.get("papel")).replace("_", " ") for b in mapa.get("infraestrutura", [])}
+    infra |= {ALIAS_INFRA[i] for i in infra if i in ALIAS_INFRA}
     for papel in INFRA:
         if norm(papel.replace("_", " ")) not in {i.replace("_", " ") for i in infra}:
             erros.append("bot de infraestrutura ausente: " + papel)

@@ -106,6 +106,21 @@
       "exatamente uma por bot",
       "Registro e memória",
       "Nunca digo \"sincronizado\" sem releitura"
+    ],
+    "en/skills/registro-e-memoria/SKILL.md": [
+      "Never ask for a token",
+      "Do not silently try another",
+      "exactly one",
+      "Without a re-read",
+      "There is no native API",
+      "loop"
+    ],
+    "en/BOOTSTRAP.md": [
+      "Update an existing installation",
+      "Phase 4b",
+      "$KIT/en/",
+      "No credentials in the chat or in a URL",
+      "one version per installation"
     ]
   },
   "mapa_exemplo": "exemplos/mapa-exemplo.json",
@@ -170,7 +185,8 @@
     {
       "nome": "sem bot vigia é inválido",
       "patch": {
-        "remover_infra": "vigia do repositório"
+        "remover_infra": "vigia do repositório",
+        "remover_infra_en": "repository watcher"
       },
       "valido": false,
       "erro_contem": "vigia_do_repositorio"
@@ -211,5 +227,6 @@
       "Controle de Bots": "CRIAR",
       "Vigia do Repositório": "CRIAR"
     }
-  }
+  },
+  "mapa_exemplo_en": "en/exemplos/mapa-exemplo.json"
 }

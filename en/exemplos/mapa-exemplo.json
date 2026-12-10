@@ -1,0 +1,109 @@
+{
+  "_aviso": "FICTITIOUS EXAMPLE: does not represent a real deployment",
+  "cliente": {
+    "nome": "Lia (fictitious)",
+    "fuso": "America/Sao_Paulo"
+  },
+  "rotinas": [
+    {
+      "nome": "Kit watcher",
+      "dono": "Repository Watcher",
+      "quando": "Monday 09:00 America/Sao_Paulo"
+    },
+    {
+      "nome": "Self-learning",
+      "dono": "Learning and Improvement",
+      "quando": "daily 18:00 America/Sao_Paulo"
+    }
+  ],
+  "infraestrutura": [
+    {
+      "nome": "Coordinator",
+      "papel": "coordinator",
+      "entrada": "client requests and handoff replies",
+      "saida": "consolidated answer with evidence",
+      "dono": "Lia",
+      "permissao": "route, consolidate; nothing external without approval",
+      "primeiro_teste": "route a fictitious quote request"
+    },
+    {
+      "nome": "Bot Control",
+      "papel": "bot control",
+      "entrada": "signed-off map",
+      "saida": "bots created/reused and audit",
+      "dono": "Coordinator",
+      "permissao": "create bots from the signed-off map; delete only with the client",
+      "primeiro_teste": "generate a plan without creating anything"
+    },
+    {
+      "nome": "Learning and Improvement",
+      "papel": "learning and improvement",
+      "entrada": "confirmed corrections and runs with evidence",
+      "saida": "proposals and reversible improvements",
+      "dono": "Coordinator",
+      "permissao": "auto-apply low-impact reversible changes to skills/prompts",
+      "primeiro_teste": "evaluate a fictitious correction"
+    },
+    {
+      "nome": "Repository Watcher",
+      "papel": "repository watcher",
+      "entrada": "public kit repository",
+      "saida": "weekly report",
+      "dono": "Coordinator",
+      "permissao": "read-only",
+      "primeiro_teste": "record baseline"
+    }
+  ],
+  "operacionais": [
+    {
+      "nome": "Quotes",
+      "papel": "quote request triage",
+      "entrada": "quote requests in Gmail",
+      "saida": "draft reply + request sheet",
+      "dono": "Coordinator",
+      "permissao": "read and draft · send with approval",
+      "primeiro_teste": "draft a reply to 2 fictitious requests"
+    },
+    {
+      "nome": "Proposals",
+      "papel": "commercial proposals",
+      "entrada": "request sheet + price table",
+      "saida": "proposal as a document for review",
+      "dono": "Coordinator",
+      "permissao": "build document with the table · send and price outside the table with approval",
+      "primeiro_teste": "fictitious bathroom renovation proposal"
+    },
+    {
+      "nome": "Visit Scheduling",
+      "papel": "visit calendar management",
+      "entrada": "visit requests, Google Calendar",
+      "saida": "3 time options + draft invitation",
+      "dono": "Coordinator",
+      "permissao": "read calendar · create event and invite with approval",
+      "primeiro_teste": "propose visits for 2 fictitious clients"
+    },
+    {
+      "nome": "Projects and Suppliers",
+      "papel": "project tracking",
+      "entrada": "projects spreadsheet in Drive",
+      "saida": "weekly status, delays, draft payment reminders",
+      "dono": "Coordinator",
+      "permissao": "read spreadsheet · send reminder and change spreadsheet with approval",
+      "primeiro_teste": "status of a fictitious project with 1 delay"
+    },
+    {
+      "nome": "Instagram Content",
+      "papel": "content production",
+      "entrada": "project photos and notes",
+      "saida": "caption + draft post sequence",
+      "dono": "Coordinator",
+      "permissao": "draft · publish with approval",
+      "primeiro_teste": "caption for a fictitious before and after"
+    }
+  ],
+  "aceite": {
+    "aceito": true,
+    "por": "Lia (fictitious)",
+    "em": "2026-01-10T10:42:00-03:00"
+  }
+}

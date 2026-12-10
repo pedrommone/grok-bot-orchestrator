@@ -38,9 +38,11 @@ for arq, topicos in ent["topicos_obrigatorios"].items():
     for t in topicos:
         checar(t.lower() in texto, "entrevista: '%s' ausente em %s" % (t, arq))
 
-base = json.load(open(os.path.join(RAIZ, ent["mapa_exemplo"]), encoding="utf-8"))
+# Os mesmos casos valem para o exemplo em PT-BR e para o da versão em inglês (papéis em inglês).
+bases = [("pt", json.load(open(os.path.join(RAIZ, ent["mapa_exemplo"]), encoding="utf-8"))),
+         ("en", json.load(open(os.path.join(RAIZ, ent["mapa_exemplo_en"]), encoding="utf-8")))]
 with tempfile.TemporaryDirectory() as tmp:
-    for caso in ent["casos_mapa"]:
+    for (idioma, base), caso in [(b, c) for b in bases for c in ent["casos_mapa"]]:
         m = copy.deepcopy(base)
         p = caso["patch"]
         if "remover_operacionais" in p:
@@ -53,15 +55,16 @@ with tempfile.TemporaryDirectory() as tmp:
         if "cliente" in p:
             m["cliente"] = p["cliente"]
         if "remover_infra" in p:
-            m["infraestrutura"] = [b for b in m["infraestrutura"] if b["papel"] != p["remover_infra"]]
+            papel = p["remover_infra_en"] if idioma == "en" else p["remover_infra"]
+            m["infraestrutura"] = [b for b in m["infraestrutura"] if b["papel"] != papel]
         if "duplicar_nome" in p:
-            sec, i, nome = p["duplicar_nome"]
-            m[sec][i]["nome"] = nome
+            sec, i, _ = p["duplicar_nome"]
+            m[sec][i]["nome"] = m[sec][0]["nome"]  # repete o nome do primeiro perfil, em qualquer idioma
         arq = os.path.join(tmp, "mapa.json")
         json.dump(m, open(arq, "w", encoding="utf-8"), ensure_ascii=False)
         rc, out, err = rodar([os.path.join(FERR, "mapa.py"), "validar", "--mapa", arq])
         res = json.loads(out)
-        checar(res["valido"] == caso["valido"], "mapa '%s': valido=%s, erros=%s" % (caso["nome"], res["valido"], res["erros"]))
+        checar(res["valido"] == caso["valido"], "mapa %s '%s': valido=%s, erros=%s" % (idioma, caso["nome"], res["valido"], res["erros"]))
         checar((rc == 0) == caso["valido"], "mapa '%s': código %d" % (caso["nome"], rc))
         if "erro_contem" in caso:
             checar(any(caso["erro_contem"] in e for e in res["erros"]), "mapa '%s': erro esperado '%s' em %s" % (caso["nome"], caso["erro_contem"], res["erros"]))

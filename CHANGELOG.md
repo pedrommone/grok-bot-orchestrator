@@ -17,6 +17,11 @@ O Vigia do Repositório lê este arquivo e o `VERSION` para relatar novidades.
 - Prompts dos bots e o modelo de perfil incluem o bloco "Registro e memória".
 - BOOTSTRAP: Fase 4b (registro), atualização de instalação existente sem
   reinstalar e contagem de skills e rotinas pelo kit, sem número fixo.
+- Kit bilíngue: versão completa em inglês em `en/`, com os mesmos caminhos
+  relativos. Ferramentas, infraestrutura e testes são compartilhados, e os
+  identificadores (arquivos, skills, estados, códigos, abas e colunas) não se
+  traduzem. A entrevista pergunta o idioma de trabalho, e `mapa.py` aceita os
+  papéis de infraestrutura em inglês.
 
 ## 0.1.0
 

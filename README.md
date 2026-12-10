@@ -1,7 +1,10 @@
 # Grok Bot Orchestrator — kit PT-BR
 
+**Idioma:** Português (Brasil) · [English](en/README.md)
+
 Kit para o seu Grok Bot clonar e aprender. Ele traz prompts de bots, skills,
-protocolos, uma rotina semanal, infraestrutura local de busca e scraping
+protocolos, rotinas nativas (vigia semanal, registro e autoaprendizado
+diários), infraestrutura local de busca e scraping
 (Firecrawl + SearXNG) e testes básicos. Tudo roda com recursos nativos do Grok
 Bot: bots, skills privadas, rotinas, handoff entre bots e o computador na nuvem.
 O kit não traz servidor de orquestração próprio.
@@ -9,6 +12,15 @@ O kit não traz servidor de orquestração próprio.
 > Clonar o repositório não altera a sua conta. Os bots, as skills e as rotinas
 > só passam a existir quando o seu Grok Bot os cria (ou quando você os cria pela
 > interface, com a ajuda dele). O bootstrap mostra a evidência de cada etapa.
+
+## Idiomas
+
+O kit tem duas versões completas: português do Brasil (raiz do repositório) e
+inglês ([en/](en/README.md)), com os mesmos caminhos relativos. Cada instalação
+usa uma só versão. As ferramentas, a infraestrutura e os testes são os mesmos
+nas duas. Nomes de arquivos, pastas e skills, arquivos de estado, códigos
+(`STATUS`, decisões) e nomes de abas e colunas das planilhas são
+identificadores e ficam iguais nas duas versões.
 
 ## Como instalar
 
