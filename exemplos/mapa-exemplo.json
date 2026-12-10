@@ -1,0 +1,109 @@
+{
+  "_aviso": "EXEMPLO FICTÍCIO: não representa implantação real",
+  "cliente": {
+    "nome": "Lia (fictícia)",
+    "fuso": "America/Sao_Paulo"
+  },
+  "rotinas": [
+    {
+      "nome": "Vigia do kit",
+      "dono": "Vigia do Repositório",
+      "quando": "segunda 09:00 America/Sao_Paulo"
+    },
+    {
+      "nome": "Autoaprendizado",
+      "dono": "Aprendizagem e Melhoria",
+      "quando": "diária 18:00 America/Sao_Paulo"
+    }
+  ],
+  "infraestrutura": [
+    {
+      "nome": "Coordenador",
+      "papel": "coordenador",
+      "entrada": "pedidos da cliente e respostas de handoff",
+      "saida": "resposta consolidada com evidência",
+      "dono": "Lia",
+      "permissao": "rotear, consolidar; nada externo sem aprovação",
+      "primeiro_teste": "rotear pedido fictício de orçamento"
+    },
+    {
+      "nome": "Controle de Bots",
+      "papel": "controle de bots",
+      "entrada": "mapa aceito",
+      "saida": "bots criados/reaproveitados e auditoria",
+      "dono": "Coordenador",
+      "permissao": "criar bots do mapa aceito; apagar só com a cliente",
+      "primeiro_teste": "gerar plano sem criar nada"
+    },
+    {
+      "nome": "Aprendizagem e Melhoria",
+      "papel": "aprendizagem e melhoria",
+      "entrada": "correções confirmadas e execuções com evidência",
+      "saida": "propostas e melhorias reversíveis",
+      "dono": "Coordenador",
+      "permissao": "auto-aplicar baixo impacto reversível em skill/prompt",
+      "primeiro_teste": "avaliar correção fictícia"
+    },
+    {
+      "nome": "Vigia do Repositório",
+      "papel": "vigia do repositório",
+      "entrada": "repositório público do kit",
+      "saida": "relatório semanal",
+      "dono": "Coordenador",
+      "permissao": "somente leitura",
+      "primeiro_teste": "registrar baseline"
+    }
+  ],
+  "operacionais": [
+    {
+      "nome": "Orçamentos",
+      "papel": "triagem de pedidos de orçamento",
+      "entrada": "pedidos de orçamento no Gmail",
+      "saida": "rascunho de resposta + ficha do pedido",
+      "dono": "Coordenador",
+      "permissao": "ler e rascunhar · enviar com aprovação",
+      "primeiro_teste": "rascunhar resposta para 2 pedidos fictícios"
+    },
+    {
+      "nome": "Propostas",
+      "papel": "propostas comerciais",
+      "entrada": "ficha do pedido + tabela de preços",
+      "saida": "proposta em documento para revisão",
+      "dono": "Coordenador",
+      "permissao": "montar documento com a tabela · enviar e preço fora da tabela com aprovação",
+      "primeiro_teste": "proposta de reforma de banheiro fictícia"
+    },
+    {
+      "nome": "Agenda de Visitas",
+      "papel": "gestão de agenda de visitas",
+      "entrada": "pedidos de visita, Google Calendar",
+      "saida": "3 opções de horário + convite em rascunho",
+      "dono": "Coordenador",
+      "permissao": "ler agenda · criar evento e convidar com aprovação",
+      "primeiro_teste": "propor visitas para 2 clientes fictícios"
+    },
+    {
+      "nome": "Obras e Fornecedores",
+      "papel": "acompanhamento de obras",
+      "entrada": "planilha de obras no Drive",
+      "saida": "status semanal, atrasos, rascunhos de cobrança",
+      "dono": "Coordenador",
+      "permissao": "ler planilha · enviar cobrança e alterar planilha com aprovação",
+      "primeiro_teste": "status de obra fictícia com 1 atraso"
+    },
+    {
+      "nome": "Conteúdo Instagram",
+      "papel": "produção de conteúdo",
+      "entrada": "fotos e notas da obra",
+      "saida": "legenda + sequência de posts em rascunho",
+      "dono": "Coordenador",
+      "permissao": "rascunhar · publicar com aprovação",
+      "primeiro_teste": "legenda para antes e depois fictício"
+    }
+  ],
+  "aceite": {
+    "aceito": true,
+    "por": "Lia (fictícia)",
+    "em": "2026-01-10T10:42:00-03:00"
+  }
+}

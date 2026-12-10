@@ -1,0 +1,52 @@
+[
+  {
+    "nome": "pedido, replay do pedido, resposta com evidência, replay da resposta, reencaminhar bloqueado",
+    "passos": [
+      {"acao": "novo", "de": "Coordenador", "para": "Pesquisa", "etapa": "levantamento", "guardar": "p1", "esperado": "ENVIADO"},
+      {"acao": "receber", "bot": "Pesquisa", "mensagem": "$p1", "esperado": "PROCESSAR"},
+      {"acao": "receber", "bot": "Pesquisa", "mensagem": "$p1", "esperado": "DUPLICADA_IGNORAR"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "R1", "tipo": "status", "de": "Pesquisa", "para": "Coordenador", "correlacao": "$p1.id"}, "esperado": "STATUS_ATUALIZADO"},
+      {"acao": "estado", "id": "$p1.id", "esperado_estado": "em_andamento"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "R2", "tipo": "resposta", "de": "Pesquisa", "para": "Coordenador", "correlacao": "$p1.id", "evidencia": ["https://exemplo.invalid/fonte"]}, "esperado": "RESPOSTA_CORRELACIONADA"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "R2", "tipo": "resposta", "de": "Pesquisa", "para": "Coordenador", "correlacao": "$p1.id", "evidencia": ["https://exemplo.invalid/fonte"]}, "esperado": "DUPLICADA_IGNORAR"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "R3", "tipo": "resposta", "de": "Pesquisa", "para": "Coordenador", "correlacao": "$p1.id", "evidencia": ["x"]}, "esperado": "DUPLICADA_IGNORAR"},
+      {"acao": "encaminhar", "bot": "Coordenador", "id": "R2", "para": "Redacao", "esperado": "BLOQUEADO"},
+      {"acao": "estado", "id": "$p1.id", "esperado_estado": "concluido"}
+    ]
+  },
+  {
+    "nome": "eco, destinatário errado, resposta órfã e mensagem inválida",
+    "passos": [
+      {"acao": "novo", "de": "Coordenador", "para": "Agenda", "etapa": "horarios", "guardar": "p1", "esperado": "ENVIADO"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": "$p1", "esperado": "ECO_IGNORAR"},
+      {"acao": "receber", "bot": "Propostas", "mensagem": "$p1", "esperado": "NAO_E_DESTINATARIO"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "X1", "tipo": "resposta", "de": "Agenda", "para": "Coordenador", "correlacao": "HO-inexistente", "evidencia": ["a"]}, "esperado": "RESPOSTA_ORFA_IGNORAR"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "X2", "tipo": "resposta", "de": "Agenda", "para": "Coordenador"}, "esperado": "REJEITAR_INVALIDA"},
+      {"acao": "receber", "bot": "Agenda", "mensagem": {"id": "X3", "tipo": "pedido", "de": "Coordenador", "para": "Agenda", "etapa": "e", "dono_etapa": "Propostas"}, "esperado": "CONFLITO_DONO"}
+    ]
+  },
+  {
+    "nome": "resposta sem evidência fica pendente; falha encerra e resposta tardia é duplicata",
+    "passos": [
+      {"acao": "novo", "de": "Coordenador", "para": "Obras", "etapa": "status", "guardar": "p1", "esperado": "ENVIADO"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "S1", "tipo": "resposta", "de": "Obras", "para": "Coordenador", "correlacao": "$p1.id"}, "esperado": "PENDENTE_EVIDENCIA"},
+      {"acao": "estado", "id": "$p1.id", "esperado_estado": "aguardando_evidencia"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "S2", "tipo": "resposta", "de": "Obras", "para": "Coordenador", "correlacao": "$p1.id", "evidencia": ["planilha.xlsx#linha-7"]}, "esperado": "RESPOSTA_CORRELACIONADA"},
+      {"acao": "novo", "de": "Coordenador", "para": "Obras", "etapa": "cobranca", "guardar": "p2", "esperado": "ENVIADO"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "F1", "tipo": "falha", "de": "Obras", "para": "Coordenador", "correlacao": "$p2.id", "conteudo": "planilha indisponível"}, "esperado": "FALHA_CORRELACIONADA"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "F2", "tipo": "resposta", "de": "Obras", "para": "Coordenador", "correlacao": "$p2.id", "evidencia": ["a"]}, "esperado": "DUPLICADA_IGNORAR"},
+      {"acao": "estado", "id": "$p2.id", "esperado_estado": "falhou"}
+    ]
+  },
+  {
+    "nome": "loop de devolução, dono único por etapa e limite de saltos",
+    "passos": [
+      {"acao": "novo", "de": "Coordenador", "para": "Pesquisa", "etapa": "levantamento", "guardar": "p1", "esperado": "ENVIADO"},
+      {"acao": "receber", "bot": "Pesquisa", "mensagem": "$p1", "esperado": "PROCESSAR"},
+      {"acao": "receber", "bot": "Coordenador", "mensagem": {"id": "L1", "tipo": "pedido", "de": "Pesquisa", "para": "Coordenador", "etapa": "levantamento", "dono_etapa": "Coordenador", "raiz": "$p1.id", "saltos": 1}, "esperado": "LOOP_DEVOLVER"},
+      {"acao": "receber", "bot": "Redacao", "mensagem": {"id": "D1", "tipo": "pedido", "de": "Coordenador", "para": "Redacao", "etapa": "levantamento", "dono_etapa": "Redacao", "raiz": "$p1.id", "saltos": 0}, "esperado": "CONFLITO_DONO"},
+      {"acao": "receber", "bot": "Redacao", "mensagem": {"id": "D2", "tipo": "pedido", "de": "Pesquisa", "para": "Redacao", "etapa": "texto", "dono_etapa": "Redacao", "raiz": "$p1.id", "saltos": 4}, "esperado": "LIMITE_SALTOS_ESCALAR"},
+      {"acao": "encaminhar", "bot": "Pesquisa", "id": "$p1.id", "para": "Redacao", "esperado": "ENVIADO"}
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Fixture sintética para testes do instalador do kit. Contém apenas as linhas do
+# contrato que o instalador confere na tag real; não é o arquivo upstream.
+x-common-env: &common-env
+  SEARXNG_ENDPOINT: ${SEARXNG_ENDPOINT}
+  SEARXNG_ENGINES: ${SEARXNG_ENGINES}
+services:
+  api:
+    environment:
+      <<: *common-env
+    ports:
+      - "${PORT:-3002}:${INTERNAL_PORT:-3002}"

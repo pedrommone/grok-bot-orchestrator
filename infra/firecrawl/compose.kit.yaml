@@ -1,0 +1,32 @@
+# Override do kit sobre o docker-compose.yaml da tag v2.11.162 do Firecrawl.
+# - Publica a API somente em 127.0.0.1 (o upstream publica em todas as interfaces).
+# - Adiciona SearXNG na rede privada "backend", restrito ao engine google,
+#   com JSON acessível só em 127.0.0.1 para o helper provar a proveniência.
+# Requer Docker Compose >= 2.24.4 (tag !override).
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:${KIT_FIRECRAWL_PORT:-3002}:${INTERNAL_PORT:-3002}"
+    depends_on:
+      searxng:
+        condition: service_started
+
+  searxng:
+    # Imagem fixada por tag e digest (Docker Hub, publicada em 2026-12-06).
+    image: searxng/searxng:2026.12.6-410179429@sha256:649ac027b32c7175cd21f7dfb52d2aac208a4366d8fdb5df9861320b8c377581
+    networks:
+      - backend
+    ports:
+      - "127.0.0.1:${KIT_SEARXNG_PORT:-8088}:8080"
+    volumes:
+      - "${KIT_SEARXNG_DIR:?defina KIT_SEARXNG_DIR}:/etc/searxng"
+    environment:
+      SEARXNG_BASE_URL: "http://127.0.0.1:${KIT_SEARXNG_PORT:-8088}/"
+      SEARXNG_SECRET: "${KIT_SEARXNG_SECRET:?defina KIT_SEARXNG_SECRET}"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"

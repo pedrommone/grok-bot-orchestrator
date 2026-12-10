@@ -1,0 +1,39 @@
+{
+  "query": "example domain iana",
+  "number_of_results": 0,
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": [],
+  "results": [
+    {
+      "url": "https://example.com/",
+      "title": "Example Domain",
+      "content": "trecho",
+      "engine": "google",
+      "engines": [
+        "google"
+      ],
+      "positions": [
+        1
+      ],
+      "score": 1.0,
+      "category": "general"
+    },
+    {
+      "url": "https://example.org/",
+      "title": "Example",
+      "content": "trecho",
+      "engine": "duckduckgo",
+      "engines": [
+        "duckduckgo"
+      ],
+      "positions": [
+        1
+      ],
+      "score": 1.0,
+      "category": "general"
+    }
+  ],
+  "unresponsive_engines": []
+}

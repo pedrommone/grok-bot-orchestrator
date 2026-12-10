@@ -1,0 +1,26 @@
+# Modelo copiado pelo instalador do kit para <dir>/searxng/settings.yml.
+# Não contém segredo: a chave real vem de SEARXNG_SECRET no .env (permissão 600),
+# gerada localmente pelo instalador. O arquivo precisa ser legível pelo usuário
+# do contêiner (644); o diretório-base do kit fica com 700.
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+
+general:
+  instance_name: "grok-kit-searxng"
+
+server:
+  secret_key: "definido-por-SEARXNG_SECRET"
+  limiter: false
+  image_proxy: false
+  public_instance: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json
+
+outgoing:
+  request_timeout: 6.0

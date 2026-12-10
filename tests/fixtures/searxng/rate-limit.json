@@ -1,0 +1,15 @@
+{
+  "query": "example domain iana",
+  "number_of_results": 0,
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": [],
+  "results": [],
+  "unresponsive_engines": [
+    [
+      "google",
+      "too many requests"
+    ]
+  ]
+}

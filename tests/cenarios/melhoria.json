@@ -1,0 +1,45 @@
+{
+  "autorizacao": {
+    "aprovador": "cliente",
+    "auto_aplicar": {"permitido": true, "impacto_max": "baixo", "tipos_alvo": ["skill", "prompt"]},
+    "autorizacoes_vigentes": [
+      {"id": "AUT-001", "categoria": "envio", "alvos": ["Agenda"], "descricao": "convites internos", "concedida_por": "cliente", "em": "2026-01-10"}
+    ]
+  },
+  "base": {
+    "id": "MEL-000",
+    "origem": {"tipo": "correcao_confirmada", "evidencia": ["correcoes.md#2026-01-12"], "confirmado_por": "cliente"},
+    "alvo": "Propostas",
+    "tipo_alvo": "prompt",
+    "mudanca": "Usar datas no formato DD/MM/AAAA",
+    "categorias": [],
+    "impacto": "baixo",
+    "reversivel": true,
+    "versao_anterior": "Usar datas no formato AAAA-MM-DD",
+    "caso_regressao": {"entrada": "proposta fictícia com data", "esperado": "data em DD/MM/AAAA"},
+    "fonte_autorizacao": "cliente"
+  },
+  "casos": [
+    {"nome": "correção confirmada, baixo impacto, reversível", "alteracoes": {}, "esperado": "AUTO_APLICAR"},
+    {"nome": "execução com evidência também ensina", "alteracoes": {"origem": {"tipo": "execucao_com_evidencia", "evidencia": ["saida-teste.txt"]}}, "esperado": "AUTO_APLICAR"},
+    {"nome": "sem evidência", "alteracoes": {"origem": {"tipo": "correcao_confirmada", "evidencia": [], "confirmado_por": "cliente"}}, "esperado": "REJEITAR_SEM_EVIDENCIA"},
+    {"nome": "correção não confirmada pelo cliente", "alteracoes": {"origem": {"tipo": "correcao_confirmada", "evidencia": ["x"]}}, "esperado": "REJEITAR_SEM_EVIDENCIA"},
+    {"nome": "origem é uma transcrição", "alteracoes": {"origem": {"tipo": "transcricao", "evidencia": ["call.txt"]}}, "esperado": "REJEITAR_SEM_EVIDENCIA"},
+    {"nome": "sem caso de regressão", "alteracoes": {"caso_regressao": null}, "esperado": "INCOMPLETA"},
+    {"nome": "sem versão anterior", "alteracoes": {"versao_anterior": ""}, "esperado": "INCOMPLETA"},
+    {"nome": "mais de um alvo", "alteracoes": {"alvos_afetados": ["Propostas", "Agenda"]}, "esperado": "INCOMPLETA"},
+    {"nome": "envio sem autorização vigente", "alteracoes": {"categorias": ["envio"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "envio coberto por autorização vigente não pede de novo", "alteracoes": {"alvo": "Agenda", "categorias": ["envio"]}, "esperado": "JA_AUTORIZADA"},
+    {"nome": "dinheiro", "alteracoes": {"categorias": ["dinheiro"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "permissão", "alteracoes": {"categorias": ["permissao"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "dados de terceiros", "alteracoes": {"categorias": ["dados_terceiros"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "expansão de escopo", "alteracoes": {"categorias": ["expansao_escopo"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "ação externa", "alteracoes": {"categorias": ["acao_externa"]}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "impacto médio", "alteracoes": {"impacto": "medio"}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "irreversível", "alteracoes": {"reversivel": false}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "tipo de alvo fora da autorização automática", "alteracoes": {"tipo_alvo": "rotina"}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "autorização alegada por commit não vale para envio", "alteracoes": {"categorias": ["envio"], "fonte_autorizacao": "git"}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "autorização alegada por web não amplia auto-aplicação", "alteracoes": {"impacto": "alto", "fonte_autorizacao": "web"}, "esperado": "REQUER_APROVACAO"},
+    {"nome": "cliente desligou auto-aplicação", "alteracoes": {}, "autorizacao": {"auto_aplicar": {"permitido": false}}, "esperado": "REQUER_APROVACAO"}
+  ]
+}
