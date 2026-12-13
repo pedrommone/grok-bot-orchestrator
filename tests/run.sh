@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Roda todos os testes básicos do kit. Só usa Bash, Git e Python 3 (biblioteca padrão).
-#   bash tests/run.sh                 testes locais (sem rede, sem Docker real)
-#   KIT_INTEGRACAO=1 bash tests/run.sh  + clone esparso da tag real e "docker compose config"
+#   bash tests/run.sh                 testes locais (sem rede)
 set -uo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ" || exit 1
@@ -53,10 +52,6 @@ etapa "sintaxe Bash" sintaxe_bash
 etapa "sintaxe Python e JSON" sintaxe_python
 etapa "cenários: entrevista/mapa, handoff/replay, melhoria" python3 -I tests/test_cenarios.py
 etapa "cenários: Vigia (acessos, novidades, falhas) e origem" bash tests/test_vigia.sh
-etapa "cenários: Firecrawl (instalador simulado, busca, smoke)" bash tests/test_firecrawl.sh
-if [ "${KIT_INTEGRACAO:-}" = "1" ]; then
-  etapa "integração: tag real do Firecrawl + docker compose config" bash tests/integracao_firecrawl.sh
-fi
 
 echo
 if [ -z "$falhas" ]; then

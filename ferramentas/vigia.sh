@@ -277,7 +277,6 @@ printf '%s\n' "$arquivos" | grep -q '^skills/' && echo "- skills: reimportar as 
 printf '%s\n' "$arquivos" | grep -q '^bots/' && echo "- prompts de bots: revisar diferenças antes de atualizar a memória dos bots"
 printf '%s\n' "$arquivos" | grep -q '^rotinas/' && echo "- rotinas: comparar com a rotina salva e reeditar só se o cliente aprovar"
 printf '%s\n' "$arquivos" | grep -q '^protocolos/' && echo "- protocolos: revisar regras de handoff/autorização/rollback"
-printf '%s\n' "$arquivos" | grep -q '^infra/' && echo "- infraestrutura: reinstalar só no ambiente aprovado e com smoke test"
 printf '%s\n' "$arquivos" | grep -q '^ferramentas/' && echo "- ferramentas: rodar tests/run.sh antes de usar a nova versão"
-printf '%s\n' "$arquivos" | grep -Eqv '^(skills|bots|rotinas|protocolos|infra|ferramentas)/' && echo "- documentação/outros: leitura recomendada"
+printf '%s\n' "$arquivos" | grep -Eqv '^(skills|bots|rotinas|protocolos|ferramentas)/' && echo "- documentação/outros: leitura recomendada"
 exit 0

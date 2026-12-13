@@ -4,8 +4,7 @@
 
 Kit para o seu Grok Bot clonar e aprender. Ele traz prompts de bots, skills,
 protocolos, rotinas nativas (vigia semanal, registro e autoaprendizado
-diários), infraestrutura local de busca e scraping
-(Firecrawl + SearXNG) e testes básicos. Tudo roda com recursos nativos do Grok
+diários) e testes básicos. Tudo roda com recursos nativos do Grok
 Bot: bots, skills privadas, rotinas, handoff entre bots e o computador na nuvem.
 O kit não traz servidor de orquestração próprio.
 
@@ -17,7 +16,7 @@ O kit não traz servidor de orquestração próprio.
 
 O kit tem duas versões completas: português do Brasil (raiz do repositório) e
 inglês ([en/](en/README.md)), com os mesmos caminhos relativos. Cada instalação
-usa uma só versão. As ferramentas, a infraestrutura e os testes são os mesmos
+usa uma só versão. As ferramentas e os testes são os mesmos
 nas duas. Nomes de arquivos, pastas e skills, arquivos de estado, códigos
 (`STATUS`, decisões) e nomes de abas e colunas das planilhas são
 identificadores e ficam iguais nas duas versões.
@@ -56,10 +55,9 @@ Versão desejada: <tag/SHA, ou "a mais recente">.
 | Exemplo completo | [exemplos/entrevista-completa.md](exemplos/entrevista-completa.md) | Entrevista → 5 bots → aceite (fictício) |
 | Rotinas | [rotinas/](rotinas/) | Vigia semanal (seg 09h, America/Sao_Paulo), Registro e memória e Autoaprendizado diários (cadência acordada no onboarding; o registro roda antes) |
 | Protocolos | [protocolos/](protocolos/) | Handoff assíncrono, autorização, rollback |
-| Skills | [skills/](skills/) | Onboarding, handoff, melhoria, registro e memória, vigilância, skills oficiais da Anthropic, Firecrawl local |
+| Skills | [skills/](skills/) | Onboarding, handoff, melhoria, registro e memória, vigilância, skills oficiais da Anthropic |
 | Registro e memória | [skills/registro-e-memoria/SKILL.md](skills/registro-e-memoria/SKILL.md) | Uma planilha por bot (Execucoes e Memorias) no Google Drive/Sheets ou OneDrive/Excel do cliente, com fila local e releitura |
 | Ferramentas | [ferramentas/](ferramentas/) | Scripts determinísticos (Bash/Python, só biblioteca padrão) |
-| Infra | [infra/firecrawl/](infra/firecrawl/README.md) | Firecrawl self-host v2.11.162 + SearXNG/Google, só em 127.0.0.1 |
 | Testes | [tests/](tests/) | `bash tests/run.sh` |
 
 Para uma conta que já tem o kit, o Grok Bot segue
@@ -74,10 +72,7 @@ bash tests/run.sh
 
 Os testes validam o frontmatter das skills, links locais e artefatos citados,
 a sintaxe Bash, e rodam cenários reproduzíveis: entrevista e mapa, handoff com
-replay, melhoria por evidência, Vigia (acesso, novidades, falhas) e Firecrawl
-(com fixtures e mocks de Docker). Com `KIT_INTEGRACAO=1`, o teste também roda
-`instalar.sh --verificar` contra a tag real do Firecrawl. Esse modo faz um clone
-esparso e executa `docker compose config`, sem baixar imagens. Quando o
+replay, melhoria por evidência e Vigia (acesso, novidades, falhas). Quando o
 `shellcheck` estiver instalado, ele também roda, no nível `warning`.
 
 ## ZIP oficial por commit
@@ -129,5 +124,5 @@ ou no chat.
   quando só houver upload (que cria cópia) ou o conector exigir administrador,
   as linhas ficam na fila local e o modo é assistido ou bloqueado. O kit não
   supõe edição de células do OneDrive por API.
-- Consultas de busca saem para o Google (via SearXNG) e as páginas raspadas são
-  baixadas dos sites de origem. A API local só evita o Firecrawl Cloud.
+- O kit não instala pacotes nem serviços (Docker, sudo, apt) no computador do
+  Grok Bot. Busca e leitura de páginas usam os recursos nativos do Grok Bot.

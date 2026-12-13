@@ -85,7 +85,7 @@ ZIP snippet) and the `tests/run.sh` summary.
 
 ### Phase 2 — Read the map
 
-Read [kit/MAPA.md](kit/MAPA.md) and all the files it lists for phases 3 to 7.
+Read [kit/MAPA.md](kit/MAPA.md) and all the files it lists for phases 3 to 6.
 Summarize for the client, in up to 10 lines, what will be created in the
 account, what depends on their approval and what may need manual steps.
 
@@ -223,26 +223,7 @@ routine, guide the client (on mobile: bot profile → **Add routine**) and log
 **Evidence:** each routine's *When to run*, each one's active state and the
 output of each one's first test.
 
-### Phase 7 — Local Firecrawl (proven Google search + scraping)
-
-Follow the `firecrawl-local` skill and the guide
-[infra/firecrawl/README.md](infra/firecrawl/README.md):
-
-1. Ask the client **where** the infrastructure may run. A `localhost` on your
-   cloud computer is a different host from the client's computer.
-2. In the approved environment, run `bash infra/firecrawl/instalar.sh --verificar`
-   and then `--subir`. The installer refuses a missing Docker, missing
-   permission, insufficient disk and a directory, port or project that belongs
-   to someone else.
-3. `--subir` runs the smoke test (readiness, scrape and proven Google search).
-   Show the real output.
-4. If there is no authorized environment with Docker, log `BLOQUEADO`. The kit
-   does not publish the API without authentication. An authenticated, restricted
-   HTTPS connector is only used with the client's authorization.
-
-**Evidence:** the output of `instalar.sh` and `smoke.sh`, or the real block.
-
-### Phase 8 — Completion report
+### Phase 7 — Completion report
 
 Deliver this table to the client, filled in with facts:
 
@@ -256,7 +237,6 @@ Deliver this table to the client, filled in with facts:
 | First test of each bot | | |
 | Log: account/folder confirmed + one spreadsheet per bot + re-read | | |
 | Routines from `rotinas/` (each one active + tested) | | |
-| Local Firecrawl + smoke | | |
 | Change log and rollback | | |
 
 Close by stating what remains pending and who needs to act.
@@ -279,7 +259,7 @@ the client is the one who approves the update.
    `git -C "$KIT" diff --stat <previous SHA> HEAD`.
 3. **Skills:** save again only the changed skills and save the new ones, with
    the same name. Never create a second skill with a different name for the
-   same function.
+   same function. Disable the skills that `CHANGELOG.md` lists as removed.
 4. **Bots:** for existing bots, send as a message only the prompt blocks that
    changed, for example the "Log and memory" block, and ask them to remember
    it. Reuse by name + role and do not recreate bots.
