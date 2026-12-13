@@ -3,9 +3,8 @@
 **Language:** [Português (Brasil)](../README.md) · English
 
 A kit for your Grok Bot to clone and learn from. It includes bot prompts, skills,
-protocols, native routines (weekly watcher, daily log and self-learning),
-local search and scraping infrastructure
-(Firecrawl + SearXNG) and basic tests. Everything runs on native Grok Bot
+protocols, native routines (weekly watcher, daily log and self-learning)
+and basic tests. Everything runs on native Grok Bot
 features: bots, private skills, routines, handoff between bots and the cloud
 computer. The kit does not ship its own orchestration server.
 
@@ -18,8 +17,8 @@ computer. The kit does not ship its own orchestration server.
 
 The kit has two complete versions: Brazilian Portuguese (repository root, see
 the [Portuguese README](../README.md)) and English (`en/`, this version), with
-the same relative paths. Each installation uses only one version. The tools,
-the infrastructure and the tests are the same in both. File, folder and skill
+the same relative paths. Each installation uses only one version. The tools
+and the tests are the same in both. File, folder and skill
 names, state files, codes (`STATUS`, decisions) and spreadsheet tab and column
 names are identifiers and stay the same in both versions.
 
@@ -57,10 +56,9 @@ Desired version: <tag/SHA, or "the latest">.
 | Complete example | [exemplos/entrevista-completa.md](exemplos/entrevista-completa.md) | Interview → 5 bots → sign-off (fictitious) |
 | Routines | [rotinas/](rotinas/) | Weekly watcher (Mon 9 AM, America/Sao_Paulo), daily Log and memory and Self-learning (cadence agreed in onboarding; the log runs first) |
 | Protocols | [protocolos/](protocolos/) | Asynchronous handoff, authorization, rollback |
-| Skills | [skills/](skills/) | Onboarding, handoff, improvement, log and memory, watching, official Anthropic skills, local Firecrawl |
+| Skills | [skills/](skills/) | Onboarding, handoff, improvement, log and memory, watching, official Anthropic skills |
 | Log and memory | [skills/registro-e-memoria/SKILL.md](skills/registro-e-memoria/SKILL.md) | One spreadsheet per bot (Execucoes and Memorias) in the client's Google Drive/Sheets or OneDrive/Excel, with a local queue and re-read |
 | Tools | [ferramentas/](../ferramentas/) | Deterministic scripts (Bash/Python, standard library only) |
-| Infra | [infra/firecrawl/](infra/firecrawl/README.md) | Self-hosted Firecrawl v2.11.162 + SearXNG/Google, 127.0.0.1 only |
 | Tests | [tests/](../tests/) | `bash tests/run.sh` |
 
 For an account that already has the kit, the Grok Bot follows
@@ -75,10 +73,7 @@ bash tests/run.sh
 
 The tests validate the skills' frontmatter, local links and cited artifacts,
 and Bash syntax, and they run reproducible scenarios: interview and map, handoff
-with replay, improvement by evidence, Watcher (access, news, failures) and
-Firecrawl (with fixtures and Docker mocks). With `KIT_INTEGRACAO=1`, the test
-also runs `instalar.sh --verificar` against the real Firecrawl tag. This mode
-does a sparse clone and runs `docker compose config`, without pulling images.
+with replay, improvement by evidence and Watcher (access, news, failures).
 When `shellcheck` is installed, it also runs, at the `warning` level.
 
 ## Official ZIP by commit
@@ -131,5 +126,5 @@ into a URL or the chat.
   requires an administrator, the rows stay in the local queue and the mode is
   assisted or blocked. The kit does not assume OneDrive cell editing through an
   API.
-- Search queries go out to Google (through SearXNG) and scraped pages are
-  downloaded from the source sites. The local API only avoids Firecrawl Cloud.
+- The kit does not install packages or services (Docker, sudo, apt) on the
+  Grok Bot's computer. Search and page reading use native Grok Bot features.

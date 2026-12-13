@@ -33,7 +33,7 @@ IDIOMAS = {
            "contagem": r"\b(\d+|two|three|six|seven) (skills|routines)\b", "memorias": "current memories"},
 }
 ESPERADAS = {"onboarding-cliente", "handoff-entre-bots", "melhoria-continua", "vigia-do-repositorio",
-             "skills-oficiais-anthropic", "firecrawl-local", "registro-e-memoria"}
+             "skills-oficiais-anthropic", "registro-e-memoria"}
 skills = []
 for idioma, cfg in IDIOMAS.items():
     raiz = cfg["raiz"]
@@ -145,9 +145,9 @@ for d in sorted(set(docs_pt) & set(docs_en)):
 for p in arquivos(".md"):
     if rel(p).startswith("en" + os.sep):
         t = open(p, encoding="utf-8").read()
-        for m in re.finditer(r"\$KIT/(skills|rotinas|bots|protocolos|exemplos|kit|BOOTSTRAP\.md|README\.md|CHANGELOG\.md|infra/firecrawl/README\.md)", t):
+        for m in re.finditer(r"\$KIT/(skills|rotinas|bots|protocolos|exemplos|kit|BOOTSTRAP\.md|README\.md|CHANGELOG\.md)", t):
             erros.append("%s: documento citado fora de en/ -> %s" % (rel(p), m.group(0)))
-        for m in re.finditer(r"\$KIT/en/(ferramentas|tests|infra/firecrawl/[a-z.-]+\.(?:sh|yaml))", t):
+        for m in re.finditer(r"\$KIT/en/(ferramentas|tests)", t):
             erros.append("%s: ferramenta não fica em en/ -> %s" % (rel(p), m.group(0)))
 
 # ---- links locais e âncoras --------------------------------------------------

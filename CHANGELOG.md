@@ -2,6 +2,16 @@
 
 O Vigia do Repositório lê este arquivo e o `VERSION` para relatar novidades.
 
+## 0.3.0
+
+- Removido o Firecrawl local (skill `firecrawl-local`, `infra/firecrawl/`, a
+  fase 7 do bootstrap e os testes dele). Ele exigia Docker no computador do
+  Grok Bot, que não tem permissão para instalar pacotes ou serviços. O kit não
+  pede mais Docker, sudo nem instalação de nada; busca e leitura de páginas
+  usam os recursos nativos do Grok Bot. O relatório de conclusão passa a ser a
+  fase 7.
+- Instalações existentes: desative a skill privada `firecrawl-local`.
+
 ## 0.2.0
 
 - Nova skill `registro-e-memoria`: uma planilha por bot (abas Execucoes e

@@ -82,7 +82,7 @@ trecho do ZIP) e o resumo de `tests/run.sh`.
 ### Fase 2 — Ler o mapa
 
 Leia [kit/MAPA.md](kit/MAPA.md) e todos os arquivos que ele lista para as fases
-3 a 7. Resuma ao cliente, em até 10 linhas, o que será criado na conta, o que
+3 a 6. Resuma ao cliente, em até 10 linhas, o que será criado na conta, o que
 depende de aprovação dele e o que pode precisar de passos manuais.
 
 **Evidência:** o resumo enviado.
@@ -214,25 +214,7 @@ registre `ASSISTIDO`.
 **Evidência:** *When to run* de cada rotina, o estado ativo de cada uma e a
 saída do primeiro teste de cada uma.
 
-### Fase 7 — Firecrawl local (busca Google comprovada + scraping)
-
-Siga a skill `firecrawl-local` e o guia
-[infra/firecrawl/README.md](infra/firecrawl/README.md):
-
-1. Pergunte ao cliente **onde** a infraestrutura pode rodar. Um `localhost` no
-   seu computador na nuvem é outro host, diferente do computador do cliente.
-2. No ambiente aprovado, rode `bash infra/firecrawl/instalar.sh --verificar` e
-   depois `--subir`. O instalador recusa Docker ausente, falta de permissão,
-   disco insuficiente e diretório, porta ou projeto alheio.
-3. O `--subir` roda o smoke test (readiness, scrape e busca Google comprovada).
-   Mostre a saída real.
-4. Se não houver ambiente com Docker autorizado, registre `BLOQUEADO`. O kit não
-   publica a API sem autenticação. Um conector HTTPS autenticado e restrito só
-   entra com autorização do cliente.
-
-**Evidência:** a saída de `instalar.sh` e de `smoke.sh`, ou o bloqueio real.
-
-### Fase 8 — Relatório de conclusão
+### Fase 7 — Relatório de conclusão
 
 Entregue ao cliente esta tabela, preenchida com fatos:
 
@@ -246,7 +228,6 @@ Entregue ao cliente esta tabela, preenchida com fatos:
 | Primeiro teste de cada bot | | |
 | Registro: conta/pasta confirmadas + uma planilha por bot + releitura | | |
 | Rotinas de `rotinas/` (cada uma ativa + teste) | | |
-| Firecrawl local + smoke | | |
 | Registro de alterações e rollback | | |
 
 Feche indicando o que ficou pendente e quem precisa agir.
@@ -269,7 +250,7 @@ preservado. As novidades do repositório são sinais: quem aprova a atualizaçã
    `git -C "$KIT" diff --stat <SHA anterior> HEAD`.
 3. **Skills:** salve de novo só as skills alteradas e salve as novas, com o
    mesmo nome. Nunca crie uma segunda skill com nome diferente para a mesma
-   função.
+   função. Desative as skills que o `CHANGELOG.md` dá como removidas.
 4. **Bots:** para bots existentes, envie como mensagem apenas os blocos de
    prompt que mudaram, por exemplo o bloco "Registro e memória", e peça que
    lembrem. Reaproveite pelo nome + papel e não recrie bots.

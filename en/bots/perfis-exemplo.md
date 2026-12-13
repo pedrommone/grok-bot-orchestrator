@@ -35,7 +35,7 @@ Confirm that you remembered the role by summarizing it in 5 lines.
 |---|---|---|---|---|---|---|
 | Email Triage | inbox triage | new emails from the connected account | daily summary with priority and draft replies | Coordinator | read, label, draft · send, delete | Classify the 10 most recent emails without sending anything |
 | Calendar | calendar management | meeting requests, connected calendar | time proposals, draft invitations | Coordinator | read calendar, suggest times · create or change an event, invite | Propose 3 times for a fictitious 30-minute meeting |
-| Web Research | research with sources | questions from the Coordinator | report with verified links (local Firecrawl, when installed) | Coordinator | search, scrape public pages · use third-party personal data | Research on a public topic with 3 cited sources |
+| Web Research | research with sources | questions from the Coordinator | report with verified links | Coordinator | search, scrape public pages · use third-party personal data | Research on a public topic with 3 cited sources |
 | Content | content production | the client's agenda and materials | drafts of posts and articles | Coordinator | draft, review · publish | Draft of 1 post from a fictitious agenda |
 | Support | customer support | customer messages (connected channel) | draft replies and a list of pending items | Coordinator | read, draft · send, promise a deadline or discount | Draft a reply to a fictitious message |
 | Proposals | commercial proposals | client briefing, templates | proposal as a document, ready for review | Coordinator | build document · send, set a price outside the table | Fictitious proposal from a 5-line briefing |

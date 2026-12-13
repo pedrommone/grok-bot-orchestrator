@@ -2,6 +2,15 @@
 
 The Repository Watcher reads this file and `VERSION` to report news.
 
+## 0.3.0
+
+- Removed local Firecrawl (the `firecrawl-local` skill, `infra/firecrawl/`,
+  bootstrap phase 7 and its tests). It required Docker on the Grok Bot's
+  computer, which has no permission to install packages or services. The kit
+  no longer asks for Docker, sudo or installing anything; search and page
+  reading use native Grok Bot features. The completion report is now phase 7.
+- Existing installations: disable the `firecrawl-local` private skill.
+
 ## 0.2.0
 
 - New skill `registro-e-memoria`: one spreadsheet per bot (tabs Execucoes and
