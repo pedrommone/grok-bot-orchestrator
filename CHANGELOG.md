@@ -2,6 +2,19 @@
 
 O Vigia do Repositório lê este arquivo e o `VERSION` para relatar novidades.
 
+## 0.4.0
+
+- Novo bot opcional "Proxy de CLI" e skill `proxy-cli`: repassa atividades
+  complexas, por handoff, a uma CLI de agente (Claude Code, Codex ou
+  Antigravity) instalada na pasta do usuário, sem sudo e com aprovação do
+  cliente (`AUT-PROXY`). Modo leitura por padrão, uma pasta por execução em
+  `$ESTADO/proxy/`, sessão retomável e conferência antes de responder. O login
+  é sempre por código, pelo navegador do próprio cliente.
+- BOOTSTRAP: Fase 5b (opcional) para criar o Proxy e ensinar os outros bots a
+  delegar.
+- Instalações existentes: salve a skill `proxy-cli`. O bot só é criado se o
+  cliente quiser.
+
 ## 0.3.0
 
 - Removido o Firecrawl local (skill `firecrawl-local`, `infra/firecrawl/`, a

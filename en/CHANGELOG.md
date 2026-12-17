@@ -2,6 +2,19 @@
 
 The Repository Watcher reads this file and `VERSION` to report news.
 
+## 0.4.0
+
+- New optional "CLI Proxy" bot and `proxy-cli` skill: passes complex work, by
+  handoff, to an agent CLI (Claude Code, Codex or Antigravity) installed in the
+  user folder, without sudo and with the client's approval (`AUT-PROXY`). Read
+  mode by default, one folder per run in `$ESTADO/proxy/`, a resumable session
+  and a check before replying. Sign-in is always by code, through the client's
+  own browser.
+- BOOTSTRAP: Phase 5b (optional) to create the Proxy and teach the other bots to
+  delegate.
+- Existing installations: save the `proxy-cli` skill. The bot is only created if
+  the client wants it.
+
 ## 0.3.0
 
 - Removed local Firecrawl (the `firecrawl-local` skill, `infra/firecrawl/`,
