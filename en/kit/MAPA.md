@@ -26,6 +26,8 @@ which never goes to Git.
 | 18 | Skill: log and memory | [skills/registro-e-memoria/SKILL.md](../skills/registro-e-memoria/SKILL.md) | 3, 4b, 5 | account/folder confirmed + one spreadsheet per bot + test row re-read |
 | 19 | Log and memory routine | [rotinas/registro-diario.md](../rotinas/registro-diario.md) | 6 | When to run (before Self-learning) + active + two-spreadsheet test |
 | 20 | Update without reinstalling | [BOOTSTRAP.md](../BOOTSTRAP.md#update-an-existing-installation) | upgrade | previous and new SHA + what was re-imported or created |
+| 21 | CLI Proxy bot (optional) | [bots/proxy-cli.md](../bots/proxy-cli.md) | 5b | in the sidebar + role summary + `AUT-PROXY` logged |
+| 22 | Skill: CLI proxy | [skills/proxy-cli/SKILL.md](../skills/proxy-cli/SKILL.md) | 3, 5b | listed in Private skills + the engine's first test |
 
 ## State files (`$ESTADO`, outside Git)
 
@@ -39,6 +41,7 @@ which never goes to Git.
 | `propostas/` | Learning and Improvement | improvement proposals |
 | `alteracoes.md` | all | change log with rollback |
 | `handoffs.jsonl` | all | handoff ledger |
+| `proxy/<id>/` | CLI Proxy | one folder per run: instruction, output, errors and exit code |
 | `vigia.estado`, `espelho-kit.git` | Repository Watcher | baseline and read-only mirror |
 | `registro/mapa-registro.json` | Bot Control | account, folder, `bot_id` and file of each spreadsheet |
 | `registro/fila/<bot_id>/<writer>.jsonl` | each bot (one writer per file) | pending and synced records |

@@ -51,6 +51,7 @@ Versão desejada: <tag/SHA, ou "a mais recente">.
 | Entrada | [BOOTSTRAP.md](BOOTSTRAP.md) | Roteiro que o Grok Bot segue, fase a fase, com evidência |
 | Mapa | [kit/MAPA.md](kit/MAPA.md) | Índice de capacidades, arquivos e ordem de instalação |
 | Bots de infraestrutura | [bots/](bots/) | Coordenador, Controle de Bots, Aprendizagem e Melhoria, Vigia do Repositório |
+| Proxy de CLI (opcional) | [bots/proxy-cli.md](bots/proxy-cli.md) | Bot que repassa atividades complexas ao Claude Code, Codex ou Antigravity (`agy`) |
 | Perfis operacionais | [bots/perfis-exemplo.md](bots/perfis-exemplo.md) | Modelos reutilizáveis para personalizar na entrevista |
 | Exemplo completo | [exemplos/entrevista-completa.md](exemplos/entrevista-completa.md) | Entrevista → 5 bots → aceite (fictício) |
 | Rotinas | [rotinas/](rotinas/) | Vigia semanal (seg 09h, America/Sao_Paulo), Registro e memória e Autoaprendizado diários (cadência acordada no onboarding; o registro roda antes) |
@@ -125,4 +126,6 @@ ou no chat.
   as linhas ficam na fila local e o modo é assistido ou bloqueado. O kit não
   supõe edição de células do OneDrive por API.
 - O kit não instala pacotes nem serviços (Docker, sudo, apt) no computador do
-  Grok Bot. Busca e leitura de páginas usam os recursos nativos do Grok Bot.
+  Grok Bot. Busca e leitura de páginas usam os recursos nativos do Grok Bot. A
+  única exceção é o Proxy de CLI, que é opcional: com a aprovação do cliente,
+  ele instala uma CLI na pasta do usuário, sem sudo.

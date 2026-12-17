@@ -52,6 +52,7 @@ Desired version: <tag/SHA, or "the latest">.
 | Entry point | [BOOTSTRAP.md](BOOTSTRAP.md) | Script the Grok Bot follows, phase by phase, with evidence |
 | Map | [kit/MAPA.md](kit/MAPA.md) | Index of capabilities, files and installation order |
 | Infrastructure bots | [bots/](bots/) | Coordinator, Bot Control, Learning and Improvement, Repository Watcher |
+| CLI Proxy (optional) | [bots/proxy-cli.md](bots/proxy-cli.md) | Bot that passes complex work to Claude Code, Codex or Antigravity (`agy`) |
 | Operational profiles | [bots/perfis-exemplo.md](bots/perfis-exemplo.md) | Reusable templates to customize during the interview |
 | Complete example | [exemplos/entrevista-completa.md](exemplos/entrevista-completa.md) | Interview → 5 bots → sign-off (fictitious) |
 | Routines | [rotinas/](rotinas/) | Weekly watcher (Mon 9 AM, America/Sao_Paulo), daily Log and memory and Self-learning (cadence agreed in onboarding; the log runs first) |
@@ -127,4 +128,6 @@ into a URL or the chat.
   assisted or blocked. The kit does not assume OneDrive cell editing through an
   API.
 - The kit does not install packages or services (Docker, sudo, apt) on the
-  Grok Bot's computer. Search and page reading use native Grok Bot features.
+  Grok Bot's computer. Search and page reading use native Grok Bot features. The
+  only exception is the CLI Proxy, which is optional: with the client's
+  approval, it installs one CLI in the user folder, without sudo.

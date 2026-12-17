@@ -26,6 +26,8 @@ nunca vai para o Git.
 | 18 | Skill: registro e memória | [skills/registro-e-memoria/SKILL.md](../skills/registro-e-memoria/SKILL.md) | 3, 4b, 5 | conta/pasta confirmadas + uma planilha por bot + linha de teste relida |
 | 19 | Rotina Registro e memória | [rotinas/registro-diario.md](../rotinas/registro-diario.md) | 6 | When to run (antes do Autoaprendizado) + ativa + teste de duas planilhas |
 | 20 | Atualização sem reinstalar | [BOOTSTRAP.md](../BOOTSTRAP.md#atualizar-uma-instalação-existente) | upgrade | SHA anterior e novo + o que foi reimportado ou criado |
+| 21 | Bot Proxy de CLI (opcional) | [bots/proxy-cli.md](../bots/proxy-cli.md) | 5b | na barra lateral + resumo do papel + `AUT-PROXY` registrada |
+| 22 | Skill: proxy de CLI | [skills/proxy-cli/SKILL.md](../skills/proxy-cli/SKILL.md) | 3, 5b | listada em Private skills + primeiro teste do motor |
 
 ## Arquivos de estado (`$ESTADO`, fora do Git)
 
@@ -39,6 +41,7 @@ nunca vai para o Git.
 | `propostas/` | Aprendizagem e Melhoria | propostas de melhoria |
 | `alteracoes.md` | todos | registro de mudanças com rollback |
 | `handoffs.jsonl` | todos | livro-razão de handoffs |
+| `proxy/<id>/` | Proxy de CLI | uma pasta por execução: instrução, saída, erro e código de saída |
 | `vigia.estado`, `espelho-kit.git` | Vigia do Repositório | baseline e espelho só de leitura |
 | `registro/mapa-registro.json` | Controle de Bots | conta, pasta, `bot_id` e arquivo de cada planilha |
 | `registro/fila/<bot_id>/<escritor>.jsonl` | cada bot (um escritor por arquivo) | registros pendentes e sincronizados |

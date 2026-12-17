@@ -182,6 +182,24 @@ fictício e não deve ser tratado como implantação real.
 de bots criados ou reaproveitados, a planilha de registro de cada um e o
 resultado do primeiro teste de cada um.
 
+### Fase 5b — Proxy de CLI (opcional)
+
+Só faça esta fase se o cliente quiser delegar atividades complexas a uma CLI de
+agente. Pergunte qual motor ele já assina (`claude`, `codex` ou `agy`) e comece
+com um. Se ele assinar mais de um, sugira o `codex`, que tem o login mais simples
+para o cliente.
+
+1. Inclua o Proxy no mapa e obtenha o aceite, como na Fase 5. O Controle de Bots
+   cria o bot com o prompt de [bots/proxy-cli.md](bots/proxy-cli.md) e provisiona
+   a planilha de registro.
+2. O Proxy segue a skill `proxy-cli`: registra `AUT-PROXY`, instala a CLI sem
+   `sudo` e manda ao cliente o link e o passo a passo do login por código.
+3. O Proxy faz o primeiro teste do motor. Só depois disso, envie o bloco
+   "Ensinar os outros bots a delegar" ao Coordenador e aos bots que vão delegar.
+
+**Evidência:** `AUT-PROXY` registrada, a versão da CLI, o login confirmado e o
+resultado dos três passos do primeiro teste.
+
 ### Fase 6 — Rotinas nativas
 
 Ative **todas** as rotinas de `rotinas/`. Cada uma é criada no chat do bot dono,

@@ -189,6 +189,25 @@ fictitious and must not be treated as a real deployment.
 of bots created or reused, each one's log spreadsheet and the result of each
 one's first test.
 
+### Phase 5b — CLI Proxy (optional)
+
+Only do this phase if the client wants to delegate complex work to an agent CLI.
+Ask which engine they already subscribe to (`claude`, `codex` or `agy`) and
+start with one. If they subscribe to more than one, suggest `codex`, which has
+the simplest sign-in for the client.
+
+1. Add the Proxy to the map and obtain the sign-off, as in Phase 5. Bot Control
+   creates the bot with the prompt in [bots/proxy-cli.md](bots/proxy-cli.md) and
+   provisions the log spreadsheet.
+2. The Proxy follows the `proxy-cli` skill: it records `AUT-PROXY`, installs the
+   CLI without `sudo` and sends the client the link and steps for sign-in by code.
+3. The Proxy runs the engine's first test. Only after that, send the "Teach the
+   other bots to delegate" block to the Coordinator and the bots that will
+   delegate.
+
+**Evidence:** `AUT-PROXY` recorded, the CLI version, the confirmed sign-in and
+the result of the three steps of the first test.
+
 ### Phase 6 — Native routines
 
 Activate **all** the routines in `rotinas/`. Each one is created in the owner
